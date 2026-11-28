@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfólio · Carlos Alberto Joias</title>
+<meta name="description" content="Portfólio de joias em ouro 18k feitas por Carlos Alberto: anéis personalizados em 3D, anéis de formatura, alianças feitas à mão, cordões e pulseiras.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Great+Vibes&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#070605;--bg-2:#100e0b;--bg-3:#17140f;
+    --line:rgba(212,175,95,.18);
+    --gold:#d4af5f;--gold-2:#f0d491;--gold-3:#9c7a35;
+    --text:#ece6da;--muted:#a39b8b;
+    --serif:'Cormorant Garamond',Georgia,serif;
+    --script:'Great Vibes',cursive;
+    --sans:'Manrope',system-ui,sans-serif;
+    --ease:cubic-bezier(.7,0,.2,1);
+    --ease-out:cubic-bezier(.16,1,.3,1);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--text);font-family:var(--sans);font-weight:300;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  body.loading{overflow:hidden}
+  img{display:block;max-width:100%}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+  .wrap{width:min(1280px,92vw);margin-inline:auto}
+  .gold-text{background:linear-gradient(100deg,var(--gold-3),var(--gold-2) 45%,var(--gold) 70%,var(--gold-3));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .eyebrow{font-size:.7rem;letter-spacing:.34em;text-transform:uppercase;color:var(--gold)}
+  .btn{display:inline-flex;align-items:center;gap:.6rem;padding:.95rem 1.6rem;border-radius:999px;font-size:.84rem;font-weight:500;letter-spacing:.05em;transition:background .3s,border-color .3s,color .3s,box-shadow .3s;border:1px solid transparent;will-change:transform}
+  .btn-gold{background:linear-gradient(120deg,var(--gold-3),var(--gold) 40%,var(--gold-2));color:#1a1408}
+  .btn-gold:hover{box-shadow:0 14px 34px -10px rgba(212,175,95,.6)}
+  .btn-ghost{border-color:var(--line)}
+  .btn-ghost:hover{border-color:var(--gold);color:var(--gold-2)}
+  .btn svg{width:18px;height:18px}
+
+  /* grão de filme global */
+  .grain{position:fixed;inset:-50%;z-index:90;pointer-events:none;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain 1s steps(6) infinite}
+  @keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-4%,3%)}40%{transform:translate(3%,-5%)}60%{transform:translate(-2%,6%)}80%{transform:translate(5%,2%)}100%{transform:translate(0,0)}}
+
+  /* ---------- ABERTURA ---------- */
+  #loader{position:fixed;inset:0;z-index:200;display:grid;place-items:center;background:var(--bg);pointer-events:none}
+  #loader .bar{position:absolute;left:0;right:0;height:50%;background:#000;transition:transform 1.3s var(--ease)}
+  #loader .bar.t{top:0}#loader .bar.b{bottom:0}
+  #loader .mark{position:relative;text-align:center;transition:opacity .6s ease,transform 1.2s var(--ease)}
+  #loader svg{width:130px;height:76px;color:var(--gold);display:block;margin:0 auto .4rem}
+  #loader svg path,#loader svg ellipse{stroke-dasharray:120;stroke-dashoffset:120;animation:draw 1.6s var(--ease-out) forwards}
+  #loader svg ellipse{fill:transparent;stroke:currentColor;stroke-width:1;animation:draw 1.4s var(--ease-out) forwards,fillIn .6s 1.1s forwards}
+  @keyframes draw{to{stroke-dashoffset:0}}
+  @keyframes fillIn{to{fill:currentColor}}
+  #loader .n{font-family:var(--script);font-size:clamp(2.6rem,7vw,4.2rem);line-height:1;opacity:0;animation:rise 1.2s .5s var(--ease-out) forwards}
+  #loader .j{font-family:var(--serif);letter-spacing:.8em;padding-left:.8em;color:var(--gold);font-size:.8rem;opacity:0;animation:rise 1s .8s var(--ease-out) forwards}
+  #loader .count{position:absolute;bottom:-4.5rem;left:50%;translate:-50% 0;font-size:.66rem;letter-spacing:.3em;color:var(--muted)}
+  @keyframes rise{from{opacity:0;transform:translateY(14px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+  body.ready #loader{background:transparent}
+  body.ready #loader .bar.t{transform:translateY(-100%)}
+  body.ready #loader .bar.b{transform:translateY(100%)}
+  body.ready #loader .mark{opacity:0;transform:scale(1.08)}
+  body.gone #loader{display:none}
+
+
+
+  /* ---------- HEADER ---------- */
+  header{position:fixed;inset:0 0 auto 0;z-index:60;transition:background .4s,border-color .4s;border-bottom:1px solid transparent}
+  header.solid{background:rgba(7,6,5,.8);backdrop-filter:blur(14px);border-bottom-color:var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:76px}
+  .logo{display:flex;flex-direction:column;align-items:center;line-height:1}
+  .logo .name{font-family:var(--script);font-size:1.85rem}
+  .logo .sub{font-family:var(--serif);font-size:.6rem;letter-spacing:.55em;color:var(--gold);margin-top:-2px;padding-left:.55em}
+  .nav-links{display:flex;gap:2rem;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+  .nav-links a{position:relative;transition:color .3s}
+  .nav-links a::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:1px;background:var(--gold);transform:scaleX(0);transform-origin:right;transition:transform .5s var(--ease-out)}
+  .nav-links a:hover{color:var(--gold-2)}
+  .nav-links a:hover::after{transform:scaleX(1);transform-origin:left}
+  .nav .btn{padding:.7rem 1.2rem;font-size:.76rem}
+  @media (max-width:860px){.nav-links{display:none}}
+  @media (max-width:560px){.nav .btn span{display:none}.nav .btn{padding:.7rem}}
+
+  /* ---------- SHOWREEL ---------- */
+  #reel{position:relative;height:100svh;min-height:560px;overflow:hidden;isolation:isolate}
+  .slides{position:absolute;inset:0;z-index:-3}
+  .slide{position:absolute;inset:0;opacity:0;transition:opacity 1.8s ease}
+  .slide img{width:100%;height:100%;object-fit:cover;filter:brightness(.42) saturate(1.05) contrast(1.05)}
+  .slide.on{opacity:1}
+  .slide.on img{animation:kb 7s linear forwards}
+  @keyframes kb{from{transform:scale(1.22) translate(var(--kx,2%),var(--ky,1%))}to{transform:scale(1.04) translate(0,0)}}
+  #dust{position:absolute;inset:0;z-index:-2;width:100%;height:100%}
+  .vignette{position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse 75% 65% at 50% 50%,transparent 30%,rgba(0,0,0,.85) 100%),linear-gradient(transparent 60%,var(--bg))}
+  .letterbox{position:absolute;left:0;right:0;height:var(--lb,7vh);background:#000;z-index:2;transition:height .2s linear}
+  .letterbox.t{top:0}.letterbox.b{bottom:0}
+  .reel-center{position:absolute;inset:0;display:grid;place-items:center;text-align:center;z-index:1;padding:0 4vw}
+  .reel-center .eyebrow{display:block;margin-bottom:1.4rem}
+  .reel-center h1{font-family:var(--serif);font-weight:300;font-size:clamp(3rem,9.5vw,8.4rem);line-height:.92;letter-spacing:-.02em}
+  .reel-center h1 em{font-style:italic;font-weight:400}
+  .reel-center p{color:rgba(236,230,218,.75);max-width:46ch;margin:1.8rem auto 0;font-size:1.02rem}
+  .split .ch{display:inline-block;opacity:0;transform:translateY(60%) rotate(4deg);filter:blur(8px);transition:opacity 1s var(--ease-out),transform 1.2s var(--ease-out),filter 1s var(--ease-out);transition-delay:calc(var(--i) * 28ms + var(--d,0ms))}
+  .split .w{display:inline-block;white-space:nowrap}
+  .split .gold-text{background:none;color:inherit}
+  .split .gold-text .ch{background:linear-gradient(100deg,var(--gold-3),var(--gold-2) 45%,var(--gold) 70%,var(--gold-3));-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.04em}
+  .split.in .ch{opacity:1;transform:none;filter:none}
+  .fade-up{opacity:0;transform:translateY(20px);transition:opacity 1.2s var(--ease-out),transform 1.2s var(--ease-out);transition-delay:var(--d,0ms)}
+  .fade-up.in{opacity:1;transform:none}
+  .reel-hud{position:absolute;left:0;right:0;bottom:calc(var(--lb,7vh) + 26px);z-index:3}
+  .reel-hud .wrap{display:flex;justify-content:space-between;align-items:flex-end;gap:2rem}
+  .now{display:flex;gap:1rem;align-items:flex-end;min-width:0}
+  .now .thumb{width:54px;height:66px;border-radius:3px;overflow:hidden;border:1px solid var(--line);flex:0 0 auto}
+  .now .thumb img{width:100%;height:100%;object-fit:cover}
+  .now small{display:block;font-size:.62rem;letter-spacing:.28em;text-transform:uppercase;color:var(--gold)}
+  .now b{display:block;font-family:var(--serif);font-weight:400;font-size:1.35rem;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .now .txt{transition:opacity .5s,transform .5s var(--ease-out)}
+  .now .txt.swap{opacity:0;transform:translateY(8px)}
+  .reel-ctrl{display:flex;align-items:center;gap:1.1rem}
+  .reel-ctrl .num{font-family:var(--serif);font-size:1.1rem;letter-spacing:.08em;min-width:62px;text-align:right}
+  .reel-ctrl .num i{font-style:normal;color:var(--muted)}
+  .ticks{display:flex;gap:6px}
+  .tick{width:28px;height:18px;position:relative}
+  .tick::before,.tick::after{content:"";position:absolute;left:0;right:0;top:8px;height:2px}
+  .tick::before{background:rgba(236,230,218,.25)}
+  .tick::after{background:var(--gold-2);transform:scaleX(0);transform-origin:left}
+  .tick.done::after{transform:scaleX(1)}
+  .tick.on::after{animation:fillbar var(--dur,6s) linear forwards}
+  .paused .tick.on::after{animation-play-state:paused}
+  @keyframes fillbar{to{transform:scaleX(1)}}
+  .rbtn{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;transition:border-color .3s,color .3s;flex:0 0 auto}
+  .rbtn:hover{border-color:var(--gold);color:var(--gold-2)}
+  .rbtn svg{width:14px;height:14px}
+  @media (max-width:720px){.ticks{display:none}.now .thumb{display:none}.now b{font-size:1.1rem}}
+  .scroll-cue{position:absolute;left:50%;bottom:calc(var(--lb,7vh) + 30px);translate:-50% 0;z-index:3;display:flex;flex-direction:column;align-items:center;gap:8px;font-size:.6rem;letter-spacing:.3em;color:var(--muted)}
+  .scroll-cue span{width:1px;height:38px;background:linear-gradient(var(--gold),transparent);animation:drip 2.2s ease-in-out infinite}
+  @keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+  @media (max-width:1000px){.scroll-cue{display:none}}
+
+  /* ---------- CENAS ---------- */
+  #cenas{position:relative}
+  .scenes-intro{padding:clamp(90px,12vw,160px) 0 clamp(40px,6vw,70px);text-align:center}
+  .scenes-intro h2,.col-head h2,.cta h2{font-family:var(--serif);font-weight:400;font-size:clamp(2.2rem,5vw,4rem);line-height:1.05;letter-spacing:-.01em;margin-top:.9rem}
+  .scenes-intro h2 em,.col-head h2 em,.cta h2 em{font-style:italic;color:var(--gold-2)}
+  .scroller{position:relative}
+  .stage{position:sticky;top:0;height:100svh;overflow:hidden;display:grid;grid-template-columns:1.15fr .85fr;align-items:center}
+  .frames{position:relative;height:100%;overflow:hidden}
+  .frame{position:absolute;inset:0;clip-path:inset(100% 0 0 0);transition:clip-path 1.25s var(--ease)}
+  .frame.above{clip-path:inset(0 0 100% 0)}
+  .frame.on{clip-path:inset(0 0 0 0)}
+  .frame img{width:100%;height:100%;object-fit:cover;transform:scale(var(--s,1.12));transition:transform .2s linear;filter:brightness(.92)}
+  .frames::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 60%,var(--bg)),linear-gradient(transparent 75%,rgba(7,6,5,.6));pointer-events:none}
+  .big-num{position:absolute;left:4vw;bottom:5vh;z-index:2;font-family:var(--serif);font-weight:300;font-size:clamp(5rem,13vw,11rem);line-height:.8;color:transparent;-webkit-text-stroke:1px rgba(240,212,145,.55);pointer-events:none}
+  .big-num span{display:inline-block;transition:transform .9s var(--ease),opacity .6s}
+  .copy{position:relative;height:100%;padding:0 6vw 0 3vw}
+  .copy-item{position:absolute;inset:0 6vw 0 3vw;display:flex;flex-direction:column;justify-content:center;pointer-events:none}
+  .copy-item.on{pointer-events:auto}
+  .copy-item > *{opacity:0;transform:translateY(30px);transition:opacity .8s var(--ease-out),transform 1s var(--ease-out)}
+  .copy-item.on > *{opacity:1;transform:none}
+  .copy-item.on > :nth-child(2){transition-delay:.08s}.copy-item.on > :nth-child(3){transition-delay:.16s}.copy-item.on > :nth-child(4){transition-delay:.24s}.copy-item.on > :nth-child(5){transition-delay:.32s}
+  .copy-item .kicker{font-family:var(--script);font-size:clamp(2rem,3.6vw,3rem);line-height:1;color:var(--gold)}
+  .copy-item h3{font-family:var(--serif);font-weight:400;font-size:clamp(2.2rem,4.2vw,3.6rem);line-height:1.02;margin:.4rem 0 1.2rem}
+  .copy-item p{color:var(--muted);max-width:42ch}
+  .copy-item .tags{display:flex;gap:.45rem;flex-wrap:wrap;margin:1.4rem 0 2rem}
+  .tag{font-size:.68rem;letter-spacing:.08em;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:.22rem .65rem}
+  .copy-item .btn{align-self:flex-start}
+  .rail{position:absolute;right:2.2vw;top:50%;translate:0 -50%;display:flex;flex-direction:column;gap:14px;z-index:3}
+  .rail button{width:10px;height:10px;border-radius:50%;border:1px solid var(--gold);transition:.4s var(--ease-out);position:relative}
+  .rail button.on{background:var(--gold-2);transform:scale(1.35)}
+  .rail button:hover{background:rgba(240,212,145,.4)}
+  .scene-bar{position:absolute;left:0;bottom:0;height:2px;background:linear-gradient(90deg,var(--gold-3),var(--gold-2));transform-origin:left;transform:scaleX(var(--p,0));z-index:3}
+  @media (max-width:860px){
+    .stage{grid-template-columns:1fr;grid-template-rows:56% 44%}
+    .frames::after{background:linear-gradient(transparent 60%,var(--bg))}
+    .copy{padding:0 6vw}
+    .copy-item{inset:0 6vw;justify-content:flex-start;padding-top:.5rem}
+    .copy-item p{font-size:.92rem}
+    .copy-item .tags{margin:.9rem 0 1.2rem}
+    .big-num{bottom:auto;top:calc(56% - 4.6rem);font-size:5rem}
+    .rail{top:28%;right:4vw}
+  }
+
+  /* ---------- COLEÇÃO ---------- */
+  #colecao{padding:clamp(90px,12vw,150px) 0 clamp(90px,10vw,130px)}
+  .col-head{display:flex;justify-content:space-between;align-items:flex-end;gap:2rem;flex-wrap:wrap;margin-bottom:2.6rem}
+  .chips{display:flex;gap:.55rem;flex-wrap:wrap;position:relative}
+  .chip{position:relative;z-index:1;padding:.6rem 1.15rem;border:1px solid var(--line);border-radius:999px;font-size:.78rem;letter-spacing:.04em;color:var(--muted);transition:color .35s,border-color .35s}
+  .chip:hover{color:var(--text);border-color:rgba(212,175,95,.45)}
+  .chip[aria-pressed="true"]{color:#1a1408;border-color:transparent;font-weight:500}
+  .chip sup{font-size:.6rem;margin-left:.3rem;opacity:.7}
+  .chip-pill{position:absolute;z-index:0;top:0;left:0;height:100%;border-radius:999px;background:linear-gradient(120deg,var(--gold-3),var(--gold) 50%,var(--gold-2));transition:transform .55s var(--ease-out),width .55s var(--ease-out)}
+  @media (max-width:640px){.chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:.3rem;width:100%}.chip{flex:0 0 auto}}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;perspective:1400px}
+  @media (max-width:980px){.grid{grid-template-columns:repeat(2,1fr);gap:20px}}
+  @media (max-width:560px){.grid{grid-template-columns:1fr}}
+  .piece{cursor:pointer;transition:opacity .6s var(--ease-out),transform .8s var(--ease-out),filter .6s;outline:none}
+  .piece.hide{display:none}
+  .piece.pre{opacity:0;transform:translateY(40px) scale(.97);filter:blur(6px)}
+  .card{position:relative;aspect-ratio:4/5;border-radius:5px;overflow:hidden;background:var(--bg-3);transform-style:preserve-3d;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .6s var(--ease-out),box-shadow .6s}
+  .piece:hover .card,.piece:focus-visible .card{box-shadow:0 40px 60px -30px rgba(0,0,0,.9),0 0 0 1px rgba(240,212,145,.25)}
+  .card img{width:100%;height:100%;object-fit:cover;transform:scale(1.08) translate(var(--px,0),var(--py,0));transition:transform .6s var(--ease-out),filter .6s;filter:brightness(.88)}
+  .piece:hover .card img{filter:brightness(1)}
+  .card .glare{position:absolute;inset:0;background:radial-gradient(circle at var(--gx,50%) var(--gy,50%),rgba(255,236,190,.28),transparent 45%);opacity:0;transition:opacity .4s;mix-blend-mode:overlay;pointer-events:none}
+  .piece:hover .glare{opacity:1}
+  .card .shine{position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,240,200,.22) 48%,transparent 62%);transform:translateX(-120%);pointer-events:none}
+  .piece:hover .shine{transform:translateX(120%);transition:transform 1.1s var(--ease-out)}
+  .card .badge{position:absolute;top:14px;left:14px;font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;padding:.38rem .7rem;border-radius:999px;background:rgba(7,6,5,.7);backdrop-filter:blur(6px);color:var(--gold-2);border:1px solid var(--line);transform:translateZ(30px)}
+  .card .idx{position:absolute;right:16px;bottom:10px;font-family:var(--serif);font-size:3.4rem;line-height:1;color:transparent;-webkit-text-stroke:1px rgba(240,212,145,.5);transform:translateZ(40px)}
+  .piece .meta{padding:1.15rem .2rem 0;display:flex;justify-content:space-between;gap:1rem;align-items:baseline}
+  .piece h3{font-family:var(--serif);font-weight:500;font-size:1.5rem;line-height:1.15;background:linear-gradient(90deg,var(--gold-2),var(--gold-2)) left bottom/0 1px no-repeat;transition:background-size .6s var(--ease-out)}
+  .piece:hover h3{background-size:100% 1px}
+  .piece .date{font-size:.72rem;color:var(--muted);white-space:nowrap;letter-spacing:.06em}
+  .piece .tags{display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.55rem;padding-inline:.2rem}
+
+  /* ---------- CTA ---------- */
+  .cta{position:relative;overflow:hidden;border-top:1px solid var(--line);text-align:center;padding:clamp(110px,14vw,180px) 0;background:var(--bg-2)}
+  .cta::before{content:"";position:absolute;inset:0;background:radial-gradient(420px circle at var(--mx,50%) var(--my,60%),rgba(212,175,95,.22),transparent 70%);transition:background .1s}
+  .cta .wrap{position:relative}
+  .cta p{color:var(--muted);max-width:52ch;margin:1.2rem auto 2.4rem}
+  .cta .row{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+  footer{border-top:1px solid var(--line);padding:2rem 0;color:var(--muted);font-size:.78rem;text-align:center}
+
+  /* ---------- MODAL ---------- */
+  .modal{position:fixed;inset:0;z-index:120;display:flex;align-items:center;justify-content:center;padding:3vw;visibility:hidden}
+  .modal .backdrop{position:absolute;inset:0;background:rgba(4,3,2,.94);backdrop-filter:blur(8px);opacity:0;transition:opacity .6s ease}
+  .modal.open{visibility:visible}
+  .modal.open .backdrop{opacity:1}
+  .sheet{position:relative;display:grid;grid-template-columns:1.1fr .9fr;width:min(1120px,100%);height:min(720px,90vh);background:var(--bg-2);border:1px solid var(--line);border-radius:6px;overflow:hidden;opacity:0;transform:translateY(24px);transition:opacity .5s ease,transform .7s var(--ease-out)}
+  .modal.open .sheet{opacity:1;transform:none}
+  @media (max-width:820px){.sheet{grid-template-columns:1fr;grid-template-rows:52% 48%;height:92vh}}
+  .pic{position:relative;background:#000;overflow:hidden}
+  .pic img{width:100%;height:100%;object-fit:contain}
+  .pic.flying img{opacity:0}
+  .info{padding:clamp(1.6rem,4vw,3rem);display:flex;flex-direction:column;overflow-y:auto}
+  .info > *{opacity:0;transform:translateY(16px);transition:opacity .6s var(--ease-out),transform .8s var(--ease-out)}
+  .modal.show-info .info > *{opacity:1;transform:none}
+  .modal.show-info .info > :nth-child(2){transition-delay:.06s}.modal.show-info .info > :nth-child(3){transition-delay:.12s}.modal.show-info .info > :nth-child(4){transition-delay:.18s}.modal.show-info .info > :nth-child(5){transition-delay:.24s}
+  .info h2{font-family:var(--serif);font-weight:400;font-size:clamp(1.9rem,3.4vw,2.7rem);line-height:1.05;margin:.6rem 0 1rem}
+  .info p{color:var(--muted)}
+  .specs{list-style:none;margin:1.5rem 0;border-top:1px solid var(--line)}
+  .specs li{display:flex;justify-content:space-between;gap:1rem;padding:.75rem 0;border-bottom:1px solid var(--line);font-size:.86rem}
+  .specs li span{color:var(--muted)}
+  .actions{margin-top:auto;display:flex;flex-direction:column;gap:.7rem;padding-top:1rem}
+  .actions .btn{justify-content:center}
+  .m-close,.m-nav{position:absolute;z-index:3;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:rgba(7,6,5,.7);display:grid;place-items:center;transition:border-color .3s,color .3s,opacity .4s;opacity:0}
+  .modal.open .m-close,.modal.open .m-nav{opacity:1}
+  .m-close{top:18px;right:20px;font-size:1.1rem}
+  .m-nav{top:50%;translate:0 -50%;font-size:1.4rem}
+  .m-prev{left:18px}.m-next{right:18px}
+  .m-close:hover,.m-nav:hover{border-color:var(--gold);color:var(--gold-2)}
+  @media (max-width:820px){.m-nav{top:auto;bottom:16px;translate:none}.m-close{top:10px;right:10px}}
+  .flyer{position:fixed;z-index:130;object-fit:cover;border-radius:5px;pointer-events:none;transition:all .8s var(--ease)}
+
+  .wa-float{position:fixed;right:22px;bottom:22px;z-index:70;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--gold-3),var(--gold) 50%,var(--gold-2));color:#1a1408;box-shadow:0 14px 30px -8px rgba(0,0,0,.6)}
+  .wa-float svg{width:27px;height:27px}
+  body.lock{overflow:hidden}
+
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important}
+    .split .ch,.fade-up,.piece.pre{opacity:1;transform:none;filter:none}
+    #loader{display:none}
+  }
+</style>
+</head>
+<body class="loading">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91A9.85 9.85 0 0 0 12.04 2Zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.23 8.23 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.18 8.18 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.08-.17.04-.31-.02-.43-.06-.13-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.29Z"/></symbol>
+  <symbol id="i-ig" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></symbol>
+  <symbol id="i-prev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M15 5l-7 7 7 7"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 5l7 7-7 7"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14"/><rect x="14" y="5" width="4" height="14"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5l12 7-12 7z"/></symbol>
+</svg>
+
+<div class="grain" aria-hidden="true"></div>
+
+<!-- ABERTURA -->
+<div id="loader" aria-hidden="true">
+  <div class="bar t"></div><div class="bar b"></div>
+  <div class="mark">
+    <svg viewBox="0 0 120 70" fill="none" stroke="currentColor" stroke-width="1.1">
+      <path d="M60 66C38 64 22 48 18 22"/><path d="M60 66c22-2 38-18 42-44"/>
+      <ellipse cx="21" cy="30" rx="3" ry="7" transform="rotate(-25 21 30)"/><ellipse cx="25" cy="40" rx="3" ry="7" transform="rotate(-40 25 40)"/><ellipse cx="32" cy="49" rx="3" ry="7" transform="rotate(-55 32 49)"/><ellipse cx="41" cy="56" rx="3" ry="7" transform="rotate(-70 41 56)"/><ellipse cx="51" cy="61" rx="3" ry="7" transform="rotate(-82 51 61)"/>
+      <ellipse cx="99" cy="30" rx="3" ry="7" transform="rotate(25 99 30)"/><ellipse cx="95" cy="40" rx="3" ry="7" transform="rotate(40 95 40)"/><ellipse cx="88" cy="49" rx="3" ry="7" transform="rotate(55 88 49)"/><ellipse cx="79" cy="56" rx="3" ry="7" transform="rotate(70 79 56)"/><ellipse cx="69" cy="61" rx="3" ry="7" transform="rotate(82 69 61)"/>
+    </svg>
+    <div class="n gold-text">Carlos Alberto</div>
+    <div class="j">JOIAS</div>
+    <div class="count" id="ld-count">000</div>
+  </div>
+</div>
+
+
+<header id="hdr">
+  <div class="wrap nav">
+    <a href="index.html" class="logo" aria-label="Carlos Alberto Joias, voltar ao site"><span class="name gold-text">Carlos Alberto</span><span class="sub">JOIAS</span></a>
+    <nav class="nav-links">
+      <a href="#reel">Showreel</a>
+      <a href="#cenas">Cenas</a>
+      <a href="#colecao">Coleção</a>
+      <a href="index.html">Site</a>
+    </nav>
+    <a class="btn btn-gold magnetic" href="https://wa.me/5573981612552?text=Ol%C3%A1%2C%20vi%20o%20portf%C3%B3lio%20e%20gostaria%20de%20um%20or%C3%A7amento." target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg><span>Orçamento</span></a>
+  </div>
+</header>
+
+<!-- SHOWREEL -->
+<section id="reel" aria-label="Showreel">
+  <div class="slides" id="slides"></div>
+  <canvas id="dust" aria-hidden="true"></canvas>
+  <div class="vignette"></div>
+  <div class="letterbox t"></div><div class="letterbox b"></div>
+
+  <div class="reel-center">
+    <div>
+      <span class="eyebrow fade-up" style="--d:200ms">Portfólio · Ouro 18k · Feito à mão</span>
+      <h1 class="split" data-split>Peças que saíram <em class="gold-text">da bancada</em></h1>
+      <p class="fade-up" style="--d:900ms">Anéis desenhados em 3D, alianças em cera perdida, cordões e pulseiras. Cada peça aqui foi feita por Carlos Alberto, sob encomenda.</p>
+    </div>
+  </div>
+
+  <div class="reel-hud">
+    <div class="wrap">
+      <div class="now fade-up" style="--d:1200ms">
+        <div class="thumb"><img id="now-img" alt=""></div>
+        <div class="txt" id="now-txt"><small id="now-cat">—</small><b id="now-title">—</b></div>
+      </div>
+      <div class="reel-ctrl fade-up" style="--d:1300ms">
+        <div class="ticks" id="ticks"></div>
+        <span class="num"><span id="r-cur">01</span><i> / <span id="r-tot">10</span></i></span>
+        <button class="rbtn" id="r-prev" aria-label="Anterior"><svg><use href="#i-prev"/></svg></button>
+        <button class="rbtn" id="r-play" aria-label="Pausar"><svg><use href="#i-pause"/></svg></button>
+        <button class="rbtn" id="r-next" aria-label="Próxima"><svg><use href="#i-next"/></svg></button>
+      </div>
+    </div>
+  </div>
+  <a href="#cenas" class="scroll-cue">ROLE<span></span></a>
+</section>
+
+<!-- CENAS -->
+<section id="cenas">
+  <div class="scenes-intro wrap">
+    <span class="eyebrow fade-up">Em cena</span>
+    <h2 class="split" data-split>Cinco peças, <em>cinco histórias</em></h2>
+  </div>
+  <div class="scroller" id="scroller">
+    <div class="stage">
+      <div class="frames" id="frames">
+        <div class="big-num" id="big-num"><span>01</span></div>
+      </div>
+      <div class="copy" id="copy"></div>
+      <div class="rail" id="rail"></div>
+      <div class="scene-bar" id="scene-bar"></div>
+    </div>
+  </div>
+</section>
+
+<!-- COLEÇÃO -->
+<section id="colecao">
+  <div class="wrap">
+    <div class="col-head">
+      <div>
+        <span class="eyebrow fade-up">Coleção completa</span>
+        <h2 class="split" data-split>Todas as <em>peças</em></h2>
+      </div>
+      <div class="chips fade-up" id="chips" role="group" aria-label="Filtrar por categoria"><span class="chip-pill" id="pill"></span></div>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section class="cta" id="cta">
+  <div class="wrap">
+    <span class="eyebrow fade-up">Sob encomenda</span>
+    <h2 class="split" data-split>A próxima peça <em>pode ser a sua</em></h2>
+    <p class="fade-up">Mande uma referência, uma ideia ou um desenho. A peça é projetada em 3D e você aprova tudo antes de ela ir para o ouro.</p>
+    <div class="row fade-up">
+      <a class="btn btn-gold magnetic" href="https://wa.me/5573981612552?text=Ol%C3%A1%2C%20vi%20o%20portf%C3%B3lio%20e%20quero%20criar%20uma%20joia." target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg> Criar minha joia</a>
+      <a class="btn btn-ghost magnetic" href="https://www.instagram.com/alberto.joias/" target="_blank" rel="noopener"><svg><use href="#i-ig"/></svg> Ver mais no Instagram</a>
+    </div>
+  </div>
+</section>
+
+<footer>© <span id="y"></span> Carlos Alberto Joias · Criação e restauração de joias · Galeria Xavier, 1º andar</footer>
+
+<a class="wa-float magnetic" href="https://wa.me/5573981612552?text=Ol%C3%A1%2C%20vim%20pelo%20portf%C3%B3lio!" target="_blank" rel="noopener" aria-label="Falar no WhatsApp"><svg><use href="#i-wa"/></svg></a>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="m-title">
+  <div class="backdrop" id="m-back"></div>
+  <button class="m-close" id="m-close" aria-label="Fechar">✕</button>
+  <button class="m-nav m-prev" id="m-prev" aria-label="Peça anterior">‹</button>
+  <button class="m-nav m-next" id="m-next" aria-label="Próxima peça">›</button>
+  <div class="sheet">
+    <div class="pic" id="m-pic">
+      <img id="m-img" alt="">
+    </div>
+    <div class="info">
+      <span class="eyebrow" id="m-cat"></span>
+      <h2 id="m-title"></h2>
+      <p id="m-desc"></p>
+      <ul class="specs" id="m-specs"></ul>
+      <div class="actions">
+        <a class="btn btn-gold" id="m-wa" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg> Quero uma peça assim</a>
+        <a class="btn btn-ghost" id="m-ig" target="_blank" rel="noopener"><svg><use href="#i-ig"/></svg> Ver post no Instagram</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* =========================================================
+   PEÇAS: textos baseados nas legendas dos posts do @alberto.joias.
+   Para adicionar uma peça: coloque a foto em /img e copie um bloco.
+   "kicker" só aparece nas peças que estão em CENAS.
+   ========================================================= */
+const PIECES = [
+  { img:'anel-quadrado-zirconias.jpg', cat:'aneis', title:'Anel quadrado cravejado', kicker:'Brilho',
+    desc:'Anel em ouro 18k com topo quadrado cravejado de zircônias. Projeto feito a partir de impressão 3D.',
+    specs:{Metal:'Ouro 18k', Técnica:'Impressão 3D + fundição', Pedras:'Zircônias'}, tags:['Ouro 18k','3D'],
+    date:'nov 2026', post:'Df5YKgcD0oX' },
+  { img:'anel-nossa-senhora.jpg', cat:'aneis', title:'Anel Nossa Senhora', kicker:'Fé',
+    desc:'Um símbolo de fé e elegância. Anel em ouro 18k, feito em 3D: uma peça personalizada e exclusiva que une sofisticação e devoção em cada detalhe.',
+    specs:{Metal:'Ouro 18k', Técnica:'Modelagem 3D', Pedras:'Zircônias e pedras azuis'}, tags:['Ouro 18k','3D','Personalizada'],
+    date:'set 2025', post:'DObGGLeDrHR' },
+  { img:'anel-pedra-vermelha.jpg', cat:'formatura', title:'Anel de formatura navete',
+    desc:'Um símbolo de conquista e dedicação. Anel de formatura em ouro, com pedra navete vermelha e detalhes que refletem brilho e elegância.',
+    specs:{Metal:'Ouro', Pedra:'Navete vermelha', Detalhe:'Zircônias laterais'}, tags:['Formatura','Ouro'],
+    date:'set 2025', post:'DOGZpXFDo99' },
+  { img:'aliancas-nomes.jpg', cat:'aneis', title:'Anéis com nome', kicker:'Identidade',
+    desc:'Anel personalizado em 3D, feito em ouro para eternizar o seu nome ou o de quem você ama. Uma joia única, feita especialmente para você.',
+    specs:{Metal:'Ouro', Técnica:'Modelagem 3D', Personalização:'Nome em cursiva'}, tags:['3D','Personalizada'],
+    date:'ago 2025', post:'DN8opZ4jgP4' },
+  { img:'corrente.jpg', cat:'cordoes', title:'Cordão Palma',
+    desc:'Cordão Palma, oco: muito estilo e luxo, com o brilho e o volume do ouro e uma peça mais leve.',
+    specs:{Metal:'Ouro', Modelo:'Palma', Construção:'Oca'}, tags:['Ouro','Corrente oca'],
+    date:'ago 2025', post:'DNRG0XXvlSj' },
+  { img:'pingente-letra.jpg', cat:'cordoes', title:'Cordão elos português',
+    desc:'Cordão feminino com elos português em ouro 18k, acompanhado de pingente com a inicial.',
+    specs:{Metal:'Ouro 18k', Modelo:'Elos português', Pingente:'Inicial vazada'}, tags:['Ouro 18k','Feminino'],
+    date:'jul 2025', post:'DLug7HFuCP9' },
+  { img:'anel-rubi.jpg', cat:'formatura', title:'Anel de formatura oval', kicker:'Conquista',
+    desc:'Anel de formatura em ouro 18k com pedra oval vermelha, halo de zircônias e laterais trabalhadas.',
+    specs:{Metal:'Ouro 18k', Pedra:'Oval vermelha', Detalhe:'Halo de zircônias'}, tags:['Formatura','Ouro 18k'],
+    date:'jul 2025', post:'DLugNmrOUey' },
+  { img:'pulseira-elos.jpg', cat:'pulseiras', title:'Pulseira elos tijolo',
+    desc:'Pulseira masculina em ouro com elos tijolo: peça robusta, de linhas retas e acabamento polido.',
+    specs:{Metal:'Ouro', Modelo:'Elos tijolo', Estilo:'Masculina'}, tags:['Ouro','Masculina'],
+    date:'jun 2025', post:'DKemOKQO7yp' },
+  { img:'bracelete.jpg', cat:'pulseiras', title:'Bracelete escrava',
+    desc:'Bracelete escrava com cordão de segurança, em ouro 18k e feito à mão.',
+    specs:{Metal:'Ouro 18k', Modelo:'Escrava', Fecho:'Cordão de segurança'}, tags:['Ouro 18k','Feito à mão'],
+    date:'dez 2024', post:'DDcHg1NO65E' },
+  { img:'aliancas-texturizadas.jpg', cat:'aliancas', title:'Alianças texturizadas', kicker:'Para sempre',
+    desc:'Alianças feitas à mão, com trabalho em cera perdida e fundição. Textura orgânica e exclusividade em cada par.',
+    specs:{Metal:'Ouro', Técnica:'Cera perdida + fundição', Acabamento:'Texturizado'}, tags:['Feito à mão','Cera perdida'],
+    date:'dez 2024', post:'DDcHSUXuR8W' },
+];
+const SCENES = [1, 9, 0, 3, 6]; // índices das peças em destaque
+const CATS = { todos:'Todas', aneis:'Anéis', formatura:'Formatura', aliancas:'Alianças', cordoes:'Cordões', pulseiras:'Pulseiras' };
+const WA = 'https://wa.me/5573981612552?text=';
+
+const $ = s => document.querySelector(s);
+const pad = n => String(n).padStart(2, '0');
+const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const FINE = matchMedia('(hover: hover) and (pointer: fine)').matches;
+$('#y').textContent = new Date().getFullYear();
+
+/* ---------- texto letra a letra ---------- */
+document.querySelectorAll('[data-split]').forEach(el => {
+  let i = 0;
+  const walk = node => {
+    [...node.childNodes].forEach(n => {
+      if (n.nodeType === 3) {
+        const frag = document.createDocumentFragment();
+        n.textContent.split(/(\s+)/).forEach(part => {
+          if (!part) return;
+          if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(' ')); return; }
+          const w = document.createElement('span'); w.className = 'w';
+          [...part].forEach(c => { const s = document.createElement('span'); s.className = 'ch'; s.style.setProperty('--i', i++); s.textContent = c; w.appendChild(s); });
+          frag.appendChild(w);
+        });
+        n.replaceWith(frag);
+      } else if (n.nodeType === 1) walk(n);
+    });
+  };
+  walk(el);
+  el.setAttribute('aria-label', el.textContent);
+});
+
+/* ---------- revelar ao rolar ---------- */
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .2 });
+const observeReveals = () => document.querySelectorAll('.split, .fade-up').forEach(el => { if (!el.closest('#reel')) io.observe(el); });
+
+/* ---------- abertura ---------- */
+function startPage() {
+  document.body.classList.add('ready');
+  document.body.classList.remove('loading');
+  setTimeout(() => document.querySelectorAll('#reel .split, #reel .fade-up').forEach(el => el.classList.add('in')), 350);
+  setTimeout(() => document.body.classList.add('gone'), 1500);
+  observeReveals();
+  reel.start();
+}
+if (REDUCED) { document.body.classList.add('gone'); }
+(() => {
+  const cnt = $('#ld-count'); let v = 0; const t0 = performance.now(); const MIN = REDUCED ? 0 : 2300;
+  const imgs = PIECES.map(p => new Promise(r => { const im = new Image(); im.onload = im.onerror = r; im.src = 'img/' + p.img; }));
+  let loaded = false; Promise.all(imgs).then(() => loaded = true);
+  const tick = () => {
+    const el = performance.now() - t0;
+    v = Math.min(100, Math.round(Math.min(el / MIN, loaded ? 1 : .9) * 100));
+    cnt.textContent = String(v).padStart(3, '0');
+    if (v >= 100 && loaded) startPage(); else requestAnimationFrame(tick);
+  };
+  tick();
+})();
+
+/* ---------- SHOWREEL ---------- */
+const reel = (() => {
+  const slides = $('#slides'), ticks = $('#ticks'), DUR = 6000;
+  const order = PIECES.map((_, i) => i);
+  let i = 0, timer = null, playing = true, started = false, startT = 0, remain = DUR;
+  order.forEach((pi, k) => {
+    const s = document.createElement('div'); s.className = 'slide';
+    s.style.setProperty('--kx', (k % 2 ? -3 : 3) + '%'); s.style.setProperty('--ky', (k % 3 - 1) * 2 + '%');
+    s.innerHTML = `<img src="img/${PIECES[pi].img}" alt="">`;
+    slides.appendChild(s);
+    const t = document.createElement('button'); t.className = 'tick'; t.setAttribute('aria-label', 'Ir para ' + PIECES[pi].title);
+    t.style.setProperty('--dur', DUR + 'ms'); t.onclick = () => go(k);
+    ticks.appendChild(t);
+  });
+  $('#r-tot').textContent = pad(order.length);
+  function go(k) {
+    i = (k + order.length) % order.length;
+    [...slides.children].forEach((s, n) => { s.classList.toggle('on', n === i); if (n === i) { const im = s.firstChild; im.style.animation = 'none'; im.offsetWidth; im.style.animation = ''; } });
+    [...ticks.children].forEach((t, n) => { t.classList.toggle('done', n < i); t.classList.remove('on'); if (n === i) { t.offsetWidth; t.classList.add('on'); } });
+    const p = PIECES[order[i]], txt = $('#now-txt');
+    txt.classList.add('swap');
+    setTimeout(() => { $('#now-cat').textContent = CATS[p.cat]; $('#now-title').textContent = p.title; $('#now-img').src = 'img/' + p.img; txt.classList.remove('swap'); }, 300);
+    $('#r-cur').textContent = pad(i + 1);
+    remain = DUR; schedule();
+  }
+  function schedule() { clearTimeout(timer); if (!playing) return; startT = performance.now(); timer = setTimeout(() => go(i + 1), remain); }
+  function toggle(force) {
+    playing = force ?? !playing;
+    $('#reel').classList.toggle('paused', !playing);
+    $('#r-play').innerHTML = `<svg><use href="#i-${playing ? 'pause' : 'play'}"/></svg>`;
+    $('#r-play').setAttribute('aria-label', playing ? 'Pausar' : 'Continuar');
+    if (playing) schedule(); else { clearTimeout(timer); remain -= performance.now() - startT; }
+  }
+  $('#r-prev').onclick = () => go(i - 1);
+  $('#r-next').onclick = () => go(i + 1);
+  $('#r-play').onclick = () => toggle();
+  // pausa quando sai da tela
+  new IntersectionObserver(([e]) => { if (!started) return; if (!e.isIntersecting && playing) { toggle(false); playing = false; reel.autoPaused = true; } else if (e.isIntersecting && reel.autoPaused) { reel.autoPaused = false; toggle(true); } }, { threshold: .15 }).observe($('#reel'));
+  return { start() { if (started) return; started = true; go(0); }, autoPaused: false };
+})();
+
+/* ---------- poeira dourada ---------- */
+(() => {
+  if (REDUCED) return;
+  const c = $('#dust'), ctx = c.getContext('2d'); let W, H, dpr, parts = [], mx = 0, my = 0, run = true;
+  const size = () => { dpr = Math.min(devicePixelRatio || 1, 2); W = c.clientWidth; H = c.clientHeight; c.width = W * dpr; c.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); };
+  size(); addEventListener('resize', size);
+  const N = Math.min(90, Math.round(innerWidth / 14));
+  for (let k = 0; k < N; k++) parts.push({ x: Math.random(), y: Math.random(), z: Math.random() * .9 + .1, r: Math.random() * 1.6 + .3, s: Math.random() * .00025 + .00008, ph: Math.random() * 6.28 });
+  addEventListener('pointermove', e => { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; });
+  new IntersectionObserver(([e]) => { run = e.isIntersecting; if (run) requestAnimationFrame(draw); }).observe(c);
+  function draw(t) {
+    if (!run) return;
+    ctx.clearRect(0, 0, W, H);
+    for (const p of parts) {
+      p.y -= p.s * p.z * 16; p.x += Math.sin(t / 3000 + p.ph) * .00012;
+      if (p.y < -.05) { p.y = 1.05; p.x = Math.random(); }
+      const x = (p.x + mx * .03 * p.z) * W, y = (p.y + my * .03 * p.z) * H;
+      const a = (.35 + .65 * Math.abs(Math.sin(t / 900 + p.ph))) * p.z;
+      const g = ctx.createRadialGradient(x, y, 0, x, y, p.r * 5);
+      g.addColorStop(0, `rgba(255,228,160,${a})`); g.addColorStop(1, 'rgba(255,228,160,0)');
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, p.r * 5, 0, 6.283); ctx.fill();
+    }
+    requestAnimationFrame(draw);
+  }
+  requestAnimationFrame(draw);
+})();
+
+/* ---------- CENAS (rolagem fixa) ---------- */
+const scenes = (() => {
+  const scroller = $('#scroller'), frames = $('#frames'), copy = $('#copy'), rail = $('#rail'), bar = $('#scene-bar'), num = $('#big-num');
+  scroller.style.height = (SCENES.length * 100 + 40) + 'svh';
+  SCENES.forEach((pi, k) => {
+    const p = PIECES[pi];
+    const f = document.createElement('div'); f.className = 'frame'; f.innerHTML = `<img src="img/${p.img}" alt="${p.title}">`;
+    frames.insertBefore(f, num);
+    const c = document.createElement('div'); c.className = 'copy-item';
+    c.innerHTML = `<span class="kicker">${p.kicker || CATS[p.cat]}</span><h3>${p.title}</h3><p>${p.desc}</p>
+      <div class="tags">${p.tags.map(t => `<span class="tag">${t}</span>`).join('')}</div>
+      <button class="btn btn-ghost magnetic" data-open="${pi}">Ver detalhes</button>`;
+    copy.appendChild(c);
+    const r = document.createElement('button'); r.setAttribute('aria-label', 'Cena ' + (k + 1) + ': ' + p.title);
+    r.onclick = () => { const top = scroller.getBoundingClientRect().top + scrollY + (k + .5) * (scroller.offsetHeight - innerHeight) / SCENES.length; scrollTo({ top, behavior: 'smooth' }); };
+    rail.appendChild(r);
+  });
+  const fr = [...frames.querySelectorAll('.frame')], cp = [...copy.children], rb = [...rail.children];
+  let cur = -1;
+  function set(k) {
+    if (k === cur) return;
+    fr.forEach((f, n) => { f.classList.toggle('on', n === k); f.classList.toggle('above', n < k); });
+    cp.forEach((c, n) => c.classList.toggle('on', n === k));
+    rb.forEach((b, n) => b.classList.toggle('on', n === k));
+    const s = num.firstElementChild; s.style.transform = 'translateY(40%)'; s.style.opacity = 0;
+    setTimeout(() => { s.textContent = pad(k + 1); s.style.transform = ''; s.style.opacity = 1; }, 300);
+    cur = k;
+  }
+  function update() {
+    const r = scroller.getBoundingClientRect(), total = r.height - innerHeight;
+    const p = Math.min(1, Math.max(0, -r.top / total));
+    const pos = p * SCENES.length, k = Math.min(SCENES.length - 1, Math.floor(pos)), local = pos - k;
+    set(k);
+    bar.style.setProperty('--p', p);
+    const im = fr[k] && fr[k].firstElementChild; if (im) im.style.setProperty('--s', (1.14 - local * .1).toFixed(4));
+  }
+  set(0);
+  return { update };
+})();
+
+/* ---------- letterbox + header no scroll ---------- */
+const hdr = $('#hdr');
+function onScroll() {
+  const y = scrollY, h = innerHeight;
+  hdr.classList.toggle('solid', y > h * .6);
+  const lb = Math.max(0, 7 + Math.min(y / h, 1) * 6);
+  $('#reel').style.setProperty('--lb', lb + 'vh');
+  scenes.update();
+}
+let ticking = false;
+addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { onScroll(); ticking = false; }); } }, { passive: true });
+addEventListener('resize', onScroll); onScroll();
+
+/* ---------- COLEÇÃO ---------- */
+const grid = $('#grid'), chips = $('#chips'), pill = $('#pill');
+Object.entries(CATS).forEach(([k, label]) => {
+  const n = k === 'todos' ? PIECES.length : PIECES.filter(p => p.cat === k).length;
+  if (!n) return;
+  const b = document.createElement('button');
+  b.className = 'chip'; b.dataset.cat = k; b.setAttribute('aria-pressed', k === 'todos');
+  b.innerHTML = `${label}<sup>${n}</sup>`; b.onclick = () => filter(k);
+  chips.appendChild(b);
+});
+PIECES.forEach((p, i) => {
+  const el = document.createElement('article');
+  el.className = 'piece pre'; el.dataset.cat = p.cat; el.dataset.idx = i; el.tabIndex = 0;
+  el.setAttribute('aria-label', 'Ver detalhes: ' + p.title);
+  el.innerHTML = `
+    <div class="card"><img src="img/${p.img}" alt="${p.title}" loading="lazy"><div class="glare"></div><div class="shine"></div>
+      <span class="badge">${CATS[p.cat]}</span><span class="idx">${pad(i + 1)}</span></div>
+    <div class="meta"><h3>${p.title}</h3><span class="date">${p.date}</span></div>
+    <div class="tags">${p.tags.map(t => `<span class="tag">${t}</span>`).join('')}</div>`;
+  el.onclick = () => openPiece(i, el.querySelector('img'));
+  el.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openPiece(i, el.querySelector('img')); } };
+  grid.appendChild(el);
+});
+// entrada em cascata
+const gio = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  const el = e.target, n = [...grid.querySelectorAll('.piece.pre')].indexOf(el);
+  setTimeout(() => el.classList.remove('pre'), (n % 3) * 120);
+  gio.unobserve(el);
+}), { threshold: .15 });
+grid.querySelectorAll('.piece').forEach(el => gio.observe(el));
+
+function movePill() {
+  const a = chips.querySelector('[aria-pressed="true"]'); if (!a) return;
+  pill.style.width = a.offsetWidth + 'px'; pill.style.transform = `translateX(${a.offsetLeft}px)`;
+}
+function filter(cat) {
+  chips.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', c.dataset.cat === cat));
+  movePill();
+  let n = 0;
+  grid.querySelectorAll('.piece').forEach(el => {
+    const on = cat === 'todos' || el.dataset.cat === cat;
+    el.classList.toggle('hide', !on);
+    if (on) { el.classList.add('pre'); const d = n++ * 90; setTimeout(() => el.classList.remove('pre'), 40 + d); }
+  });
+  history.replaceState(null, '', cat === 'todos' ? location.pathname : '#' + cat);
+}
+addEventListener('resize', movePill); document.fonts && document.fonts.ready.then(movePill); movePill();
+
+// inclinação 3D + reflexo
+if (FINE && !REDUCED) grid.addEventListener('pointermove', e => {
+  const el = e.target.closest('.piece'); if (!el) return;
+  const card = el.querySelector('.card'), r = card.getBoundingClientRect();
+  const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+  card.style.setProperty('--ry', ((x - .5) * 12).toFixed(2) + 'deg');
+  card.style.setProperty('--rx', ((.5 - y) * 12).toFixed(2) + 'deg');
+  card.style.setProperty('--gx', x * 100 + '%'); card.style.setProperty('--gy', y * 100 + '%');
+  card.style.setProperty('--px', ((.5 - x) * 10).toFixed(1) + 'px'); card.style.setProperty('--py', ((.5 - y) * 10).toFixed(1) + 'px');
+});
+grid.addEventListener('pointerout', e => {
+  const el = e.target.closest('.piece'); if (!el || el.contains(e.relatedTarget)) return;
+  const card = el.querySelector('.card'); ['--rx', '--ry', '--px', '--py'].forEach(v => card.style.removeProperty(v));
+});
+
+/* ---------- MODAL com voo da imagem ---------- */
+const modal = $('#modal'), mImg = $('#m-img'), mPic = $('#m-pic');
+let cur = 0, lastFocus = null;
+const visibleIdx = () => [...grid.querySelectorAll('.piece:not(.hide)')].map(el => +el.dataset.idx);
+function fill(i) {
+  const p = PIECES[i]; cur = i;
+  mImg.src = 'img/' + p.img; mImg.alt = p.title;
+  $('#m-cat').textContent = CATS[p.cat] + ' · ' + p.date;
+  $('#m-title').textContent = p.title;
+  $('#m-desc').textContent = p.desc;
+  $('#m-specs').innerHTML = Object.entries(p.specs).map(([k, v]) => `<li><span>${k}</span>${v}</li>`).join('');
+  $('#m-wa').href = WA + encodeURIComponent(`Olá! Vi no portfólio a peça "${p.title}" e gostaria de um orçamento para algo parecido.`);
+  $('#m-ig').href = `https://www.instagram.com/alberto.joias/p/${p.post}/`;
+}
+function openPiece(i, fromImg) {
+  lastFocus = document.activeElement;
+  fill(i);
+  document.body.classList.add('lock');
+  modal.classList.add('open');
+  if (fromImg && !REDUCED) {
+    const a = fromImg.getBoundingClientRect();
+    mPic.classList.add('flying');
+    const fly = new Image(); fly.src = fromImg.src; fly.className = 'flyer';
+    Object.assign(fly.style, { left: a.left + 'px', top: a.top + 'px', width: a.width + 'px', height: a.height + 'px' });
+    document.body.appendChild(fly);
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      const b = mPic.getBoundingClientRect();
+      const ar = (fromImg.naturalWidth || 4) / (fromImg.naturalHeight || 5);
+      let w = b.width, h = w / ar; if (h > b.height) { h = b.height; w = h * ar; }
+      Object.assign(fly.style, { left: b.left + (b.width - w) / 2 + 'px', top: b.top + (b.height - h) / 2 + 'px', width: w + 'px', height: h + 'px', borderRadius: '0' });
+    }));
+    setTimeout(() => { mPic.classList.remove('flying'); fly.remove(); }, 850);
+    setTimeout(() => modal.classList.add('show-info'), 450);
+  } else modal.classList.add('show-info');
+  setTimeout(() => $('#m-close').focus({ preventScroll: true }), 50);
+}
+function closeModal() {
+  modal.classList.remove('open', 'show-info');
+  document.body.classList.remove('lock');
+  lastFocus && lastFocus.focus({ preventScroll: true });
+}
+function step(d) {
+  const v = visibleIdx(); const list = v.includes(cur) ? v : PIECES.map((_, k) => k);
+  const k = list.indexOf(cur); modal.classList.remove('show-info');
+  setTimeout(() => { fill(list[(k + d + list.length) % list.length]); modal.classList.add('show-info'); }, 200);
+}
+$('#m-close').onclick = closeModal; $('#m-back').onclick = closeModal;
+$('#m-prev').onclick = () => step(-1); $('#m-next').onclick = () => step(1);
+addEventListener('keydown', e => {
+  if (!modal.classList.contains('open')) return;
+  if (e.key === 'Escape') closeModal();
+  if (e.key === 'ArrowRight') step(1);
+  if (e.key === 'ArrowLeft') step(-1);
+});
+// abrir a partir das cenas
+document.addEventListener('click', e => { const b = e.target.closest('[data-open]'); if (!b) return; const i = +b.dataset.open; openPiece(i, document.querySelector(`#frames .frame.on img`)); });
+// deslizar no celular
+let sx = null;
+modal.addEventListener('touchstart', e => sx = e.touches[0].clientX, { passive: true });
+modal.addEventListener('touchend', e => { if (sx === null) return; const dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 50) step(dx < 0 ? 1 : -1); sx = null; });
+
+/* ---------- CTA: holofote ---------- */
+$('#cta').addEventListener('pointermove', e => { const r = e.currentTarget.getBoundingClientRect(); e.currentTarget.style.setProperty('--mx', (e.clientX - r.left) + 'px'); e.currentTarget.style.setProperty('--my', (e.clientY - r.top) + 'px'); });
+
+/* ---------- botões magnéticos ---------- */
+if (FINE && !REDUCED) {
+  document.querySelectorAll('.magnetic').forEach(m => {
+    m.addEventListener('pointermove', e => { const r = m.getBoundingClientRect(); m.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * .25}px,${(e.clientY - r.top - r.height / 2) * .35}px)`; });
+    m.addEventListener('pointerleave', () => { m.style.transition = 'transform .6s cubic-bezier(.16,1,.3,1)'; m.style.transform = ''; setTimeout(() => m.style.transition = '', 600); });
+  });
+}
+
+/* filtro vindo da URL (ex.: portfolio.html#formatura) */
+const h = location.hash.slice(1);
+if (CATS[h] && h !== 'todos') { filter(h); setTimeout(() => $('#colecao').scrollIntoView(), 2600); }
+</script>
+</body>
+</html>
