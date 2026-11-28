@@ -5,26 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Portfólio · Carlos Alberto Joias</title>
 <meta name="description" content="Portfólio de joias em ouro 18k feitas por Carlos Alberto: anéis personalizados em 3D, anéis de formatura, alianças feitas à mão, cordões e pulseiras.">
-<meta name="theme-color" content="#070605">
-<link rel="canonical" href="https://jadach190.github.io/alberto-joias/portfolio.html">
-<meta property="og:type" content="website">
-<meta property="og:locale" content="pt_BR">
-<meta property="og:site_name" content="Carlos Alberto Joias">
-<meta property="og:title" content="Portfólio · Carlos Alberto Joias">
-<meta property="og:description" content="Anéis em 3D, alianças em cera perdida, cordões e pulseiras em ouro 18k. Veja as peças feitas por Carlos Alberto.">
-<meta property="og:url" content="https://jadach190.github.io/alberto-joias/portfolio.html">
-<meta property="og:image" content="https://jadach190.github.io/alberto-joias/og.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Logo Carlos Alberto Joias ao lado de um anel de ouro cravejado">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Portfólio · Carlos Alberto Joias">
-<meta name="twitter:description" content="Anéis em 3D, alianças em cera perdida, cordões e pulseiras em ouro 18k. Veja as peças feitas por Carlos Alberto.">
-<meta name="twitter:image" content="https://jadach190.github.io/alberto-joias/og.jpg">
-<link rel="icon" href="favicon.ico" sizes="any">
-<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="manifest" href="site.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Great+Vibes&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -474,12 +454,6 @@ const PIECES = [
 const SCENES = [1, 9, 0, 3, 6]; // índices das peças em destaque
 const CATS = { todos:'Todas', aneis:'Anéis', formatura:'Formatura', aliancas:'Alianças', cordoes:'Cordões', pulseiras:'Pulseiras' };
 const WA = 'https://wa.me/5573981612552?text=';
-/* fotos: WebP em 1080 px e versão leve de 640 px para celular */
-const stem = p => p.img.replace(/\.\w+$/, '');
-const SRC = p => `img/${stem(p)}.webp`;
-const SMALL = p => `img/${stem(p)}-640.webp`;
-const SRCSET = p => `${SMALL(p)} 640w, ${SRC(p)} 1080w`;
-const pick = p => (innerWidth * Math.min(devicePixelRatio || 1, 2) <= 1100 ? SMALL(p) : SRC(p));
 
 const $ = s => document.querySelector(s);
 const pad = n => String(n).padStart(2, '0');
@@ -524,16 +498,14 @@ function startPage() {
 }
 if (REDUCED) { document.body.classList.add('gone'); }
 (() => {
-  // espera só a primeira foto do showreel (no máximo 3 s) e uma abertura curta
-  const cnt = $('#ld-count'); let v = 0, done = false; const t0 = performance.now(); const MIN = REDUCED ? 0 : 1200, MAX = 3000;
-  let loaded = false;
-  const first = new Image(); first.onload = first.onerror = () => loaded = true; first.src = pick(PIECES[0]);
+  const cnt = $('#ld-count'); let v = 0; const t0 = performance.now(); const MIN = REDUCED ? 0 : 2300;
+  const imgs = PIECES.map(p => new Promise(r => { const im = new Image(); im.onload = im.onerror = r; im.src = 'img/' + p.img; }));
+  let loaded = false; Promise.all(imgs).then(() => loaded = true);
   const tick = () => {
     const el = performance.now() - t0;
-    const ok = loaded || el > MAX;
-    v = Math.min(100, Math.round(Math.min(el / MIN, ok ? 1 : .9) * 100));
+    v = Math.min(100, Math.round(Math.min(el / MIN, loaded ? 1 : .9) * 100));
     cnt.textContent = String(v).padStart(3, '0');
-    if (v >= 100 && ok) { if (!done) { done = true; startPage(); } } else requestAnimationFrame(tick);
+    if (v >= 100 && loaded) startPage(); else requestAnimationFrame(tick);
   };
   tick();
 })();
@@ -546,7 +518,7 @@ const reel = (() => {
   order.forEach((pi, k) => {
     const s = document.createElement('div'); s.className = 'slide';
     s.style.setProperty('--kx', (k % 2 ? -3 : 3) + '%'); s.style.setProperty('--ky', (k % 3 - 1) * 2 + '%');
-    s.innerHTML = `<img alt="" decoding="async" data-src="${pick(PIECES[pi])}">`;
+    s.innerHTML = `<img src="img/${PIECES[pi].img}" alt="">`;
     slides.appendChild(s);
     const t = document.createElement('button'); t.className = 'tick'; t.setAttribute('aria-label', 'Ir para ' + PIECES[pi].title);
     t.style.setProperty('--dur', DUR + 'ms'); t.onclick = () => go(k);
@@ -555,13 +527,11 @@ const reel = (() => {
   $('#r-tot').textContent = pad(order.length);
   function go(k) {
     i = (k + order.length) % order.length;
-    // carrega a foto atual e já adianta a próxima (as outras só quando chegar a vez)
-    [i, (i + 1) % order.length].forEach(n => { const im = slides.children[n].firstChild; if (!im.src) im.src = im.dataset.src; });
     [...slides.children].forEach((s, n) => { s.classList.toggle('on', n === i); if (n === i) { const im = s.firstChild; im.style.animation = 'none'; im.offsetWidth; im.style.animation = ''; } });
     [...ticks.children].forEach((t, n) => { t.classList.toggle('done', n < i); t.classList.remove('on'); if (n === i) { t.offsetWidth; t.classList.add('on'); } });
     const p = PIECES[order[i]], txt = $('#now-txt');
     txt.classList.add('swap');
-    setTimeout(() => { $('#now-cat').textContent = CATS[p.cat]; $('#now-title').textContent = p.title; $('#now-img').src = SMALL(p); txt.classList.remove('swap'); }, 300);
+    setTimeout(() => { $('#now-cat').textContent = CATS[p.cat]; $('#now-title').textContent = p.title; $('#now-img').src = 'img/' + p.img; txt.classList.remove('swap'); }, 300);
     $('#r-cur').textContent = pad(i + 1);
     remain = DUR; schedule();
   }
@@ -614,7 +584,7 @@ const scenes = (() => {
   scroller.style.height = (SCENES.length * 100 + 40) + 'svh';
   SCENES.forEach((pi, k) => {
     const p = PIECES[pi];
-    const f = document.createElement('div'); f.className = 'frame'; f.innerHTML = `<img src="${SMALL(p)}" srcset="${SRCSET(p)}" sizes="(max-width:860px) 100vw, 58vw" alt="${p.title}" loading="lazy" decoding="async">`;
+    const f = document.createElement('div'); f.className = 'frame'; f.innerHTML = `<img src="img/${p.img}" alt="${p.title}">`;
     frames.insertBefore(f, num);
     const c = document.createElement('div'); c.className = 'copy-item';
     c.innerHTML = `<span class="kicker">${p.kicker || CATS[p.cat]}</span><h3>${p.title}</h3><p>${p.desc}</p>
@@ -676,7 +646,7 @@ PIECES.forEach((p, i) => {
   el.className = 'piece pre'; el.dataset.cat = p.cat; el.dataset.idx = i; el.tabIndex = 0;
   el.setAttribute('aria-label', 'Ver detalhes: ' + p.title);
   el.innerHTML = `
-    <div class="card"><img src="${SMALL(p)}" srcset="${SRCSET(p)}" sizes="(max-width:560px) 92vw, (max-width:980px) 46vw, 410px" alt="${p.title}" loading="lazy" decoding="async"><div class="glare"></div><div class="shine"></div>
+    <div class="card"><img src="img/${p.img}" alt="${p.title}" loading="lazy"><div class="glare"></div><div class="shine"></div>
       <span class="badge">${CATS[p.cat]}</span><span class="idx">${pad(i + 1)}</span></div>
     <div class="meta"><h3>${p.title}</h3><span class="date">${p.date}</span></div>
     <div class="tags">${p.tags.map(t => `<span class="tag">${t}</span>`).join('')}</div>`;
@@ -731,7 +701,7 @@ let cur = 0, lastFocus = null;
 const visibleIdx = () => [...grid.querySelectorAll('.piece:not(.hide)')].map(el => +el.dataset.idx);
 function fill(i) {
   const p = PIECES[i]; cur = i;
-  mImg.src = SRC(p); mImg.alt = p.title;
+  mImg.src = 'img/' + p.img; mImg.alt = p.title;
   $('#m-cat').textContent = CATS[p.cat] + ' · ' + p.date;
   $('#m-title').textContent = p.title;
   $('#m-desc').textContent = p.desc;
@@ -747,7 +717,7 @@ function openPiece(i, fromImg) {
   if (fromImg && !REDUCED) {
     const a = fromImg.getBoundingClientRect();
     mPic.classList.add('flying');
-    const fly = new Image(); fly.src = fromImg.currentSrc || fromImg.src; fly.className = 'flyer';
+    const fly = new Image(); fly.src = fromImg.src; fly.className = 'flyer';
     Object.assign(fly.style, { left: a.left + 'px', top: a.top + 'px', width: a.width + 'px', height: a.height + 'px' });
     document.body.appendChild(fly);
     requestAnimationFrame(() => requestAnimationFrame(() => {
