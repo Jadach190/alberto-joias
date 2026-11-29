@@ -1,0 +1,343 @@
+[
+  {
+    "id": "anel-quadrado-zirconias",
+    "img": "img/anel-quadrado-zirconias.jpg",
+    "cat": "aneis",
+    "title": "Anel quadrado cravejado",
+    "kicker": "Brilho",
+    "desc": "Anel em ouro 18k com topo quadrado cravejado de zircônias. Projeto feito a partir de impressão 3D.",
+    "specs": [
+      [
+        "Metal",
+        "Ouro 18k"
+      ],
+      [
+        "Técnica",
+        "Impressão 3D + fundição"
+      ],
+      [
+        "Pedras",
+        "Zircônias"
+      ]
+    ],
+    "tags": [
+      "Ouro 18k",
+      "3D"
+    ],
+    "date": "nov 2026",
+    "post": "Df5YKgcD0oX",
+    "alt": "Anel em ouro com topo quadrado cravejado de zircônias",
+    "featured": true,
+    "scene": 3,
+    "home": true,
+    "active": true,
+    "order": 1
+  },
+  {
+    "id": "anel-nossa-senhora",
+    "img": "img/anel-nossa-senhora.jpg",
+    "cat": "aneis",
+    "title": "Anel Nossa Senhora",
+    "kicker": "Fé",
+    "desc": "Um símbolo de fé e elegância. Anel em ouro 18k, feito em 3D: uma peça personalizada e exclusiva que une sofisticação e devoção em cada detalhe.",
+    "specs": [
+      [
+        "Metal",
+        "Ouro 18k"
+      ],
+      [
+        "Técnica",
+        "Modelagem 3D"
+      ],
+      [
+        "Pedras",
+        "Zircônias e pedras azuis"
+      ]
+    ],
+    "tags": [
+      "Ouro 18k",
+      "3D",
+      "Personalizada"
+    ],
+    "date": "set 2025",
+    "post": "DObGGLeDrHR",
+    "alt": "Anel em ouro com Nossa Senhora Aparecida e safiras",
+    "featured": true,
+    "scene": 1,
+    "home": true,
+    "active": true,
+    "order": 2
+  },
+  {
+    "id": "anel-pedra-vermelha",
+    "img": "img/anel-pedra-vermelha.jpg",
+    "cat": "formatura",
+    "title": "Anel de formatura navete",
+    "kicker": "",
+    "desc": "Um símbolo de conquista e dedicação. Anel de formatura em ouro, com pedra navete vermelha e detalhes que refletem brilho e elegância.",
+    "specs": [
+      [
+        "Metal",
+        "Ouro"
+      ],
+      [
+        "Pedra",
+        "Navete vermelha"
+      ],
+      [
+        "Detalhe",
+        "Zircônias laterais"
+      ]
+    ],
+    "tags": [
+      "Formatura",
+      "Ouro"
+    ],
+    "date": "set 2025",
+    "post": "DOGZpXFDo99",
+    "alt": "Anel em ouro com pedra vermelha navete e zircônias",
+    "featured": false,
+    "scene": 0,
+    "home": true,
+    "active": true,
+    "order": 3
+  },
+  {
+    "id": "aliancas-nomes",
+    "img": "img/aliancas-nomes.jpg",
+    "cat": "aneis",
+    "title": "Anéis com nome",
+    "kicker": "Identidade",
+    "desc": "Anel personalizado em 3D, feito em ouro para eternizar o seu nome ou o de quem você ama. Uma joia única, feita especialmente para você.",
+    "specs": [
+      [
+        "Metal",
+        "Ouro"
+      ],
+      [
+        "Técnica",
+        "Modelagem 3D"
+      ],
+      [
+        "Personalização",
+        "Nome em cursiva"
+      ]
+    ],
+    "tags": [
+      "3D",
+      "Personalizada"
+    ],
+    "date": "ago 2025",
+    "post": "DN8opZ4jgP4",
+    "alt": "Anéis de ouro com nomes escritos em letra cursiva",
+    "featured": true,
+    "scene": 4,
+    "home": true,
+    "active": true,
+    "order": 4
+  },
+  {
+    "id": "corrente",
+    "img": "img/corrente.jpg",
+    "cat": "cordoes",
+    "title": "Cordão Palma",
+    "kicker": "",
+    "desc": "Cordão Palma, oco: muito estilo e luxo, com o brilho e o volume do ouro e uma peça mais leve.",
+    "specs": [
+      [
+        "Metal",
+        "Ouro"
+      ],
+      [
+        "Modelo",
+        "Palma"
+      ],
+      [
+        "Construção",
+        "Oca"
+      ]
+    ],
+    "tags": [
+      "Ouro",
+      "Corrente oca"
+    ],
+    "date": "ago 2025",
+    "post": "DNRG0XXvlSj",
+    "alt": "Corrente de ouro em expositor preto",
+    "featured": false,
+    "scene": 0,
+    "home": true,
+    "active": true,
+    "order": 5
+  },
+  {
+    "id": "pingente-letra",
+    "img": "img/pingente-letra.jpg",
+    "cat": "cordoes",
+    "title": "Cordão elos português",
+    "kicker": "",
+    "desc": "Cordão feminino com elos português em ouro 18k, acompanhado de pingente com a inicial.",
+    "specs": [
+      [
+        "Metal",
+        "Ouro 18k"
+      ],
+      [
+        "Modelo",
+        "Elos português"
+      ],
+      [
+        "Pingente",
+        "Inicial vazada"
+      ]
+    ],
+    "tags": [
+      "Ouro 18k",
+      "Feminino"
+    ],
+    "date": "jul 2025",
+    "post": "DLug7HFuCP9",
+    "alt": "Corrente com pingente de letra A",
+    "featured": false,
+    "scene": 0,
+    "home": true,
+    "active": true,
+    "order": 6
+  },
+  {
+    "id": "anel-rubi",
+    "img": "img/anel-rubi.jpg",
+    "cat": "formatura",
+    "title": "Anel de formatura oval",
+    "kicker": "Conquista",
+    "desc": "Anel de formatura em ouro 18k com pedra oval vermelha, halo de zircônias e laterais trabalhadas.",
+    "specs": [
+      [
+        "Metal",
+        "Ouro 18k"
+      ],
+      [
+        "Pedra",
+        "Oval vermelha"
+      ],
+      [
+        "Detalhe",
+        "Halo de zircônias"
+      ]
+    ],
+    "tags": [
+      "Formatura",
+      "Ouro 18k"
+    ],
+    "date": "jul 2025",
+    "post": "DLugNmrOUey",
+    "alt": "Anel de ouro com pedra vermelha oval e halo de zircônias",
+    "featured": true,
+    "scene": 5,
+    "home": true,
+    "active": true,
+    "order": 7
+  },
+  {
+    "id": "pulseira-elos",
+    "img": "img/pulseira-elos.jpg",
+    "cat": "pulseiras",
+    "title": "Pulseira elos tijolo",
+    "kicker": "",
+    "desc": "Pulseira masculina em ouro com elos tijolo: peça robusta, de linhas retas e acabamento polido.",
+    "specs": [
+      [
+        "Metal",
+        "Ouro"
+      ],
+      [
+        "Modelo",
+        "Elos tijolo"
+      ],
+      [
+        "Estilo",
+        "Masculina"
+      ]
+    ],
+    "tags": [
+      "Ouro",
+      "Masculina"
+    ],
+    "date": "jun 2025",
+    "post": "DKemOKQO7yp",
+    "alt": "Pulseira de ouro com elos retangulares",
+    "featured": false,
+    "scene": 0,
+    "home": true,
+    "active": true,
+    "order": 8
+  },
+  {
+    "id": "bracelete",
+    "img": "img/bracelete.jpg",
+    "cat": "pulseiras",
+    "title": "Bracelete escrava",
+    "kicker": "",
+    "desc": "Bracelete escrava com cordão de segurança, em ouro 18k e feito à mão.",
+    "specs": [
+      [
+        "Metal",
+        "Ouro 18k"
+      ],
+      [
+        "Modelo",
+        "Escrava"
+      ],
+      [
+        "Fecho",
+        "Cordão de segurança"
+      ]
+    ],
+    "tags": [
+      "Ouro 18k",
+      "Feito à mão"
+    ],
+    "date": "dez 2024",
+    "post": "DDcHg1NO65E",
+    "alt": "Bracelete fino de ouro",
+    "featured": false,
+    "scene": 0,
+    "home": true,
+    "active": true,
+    "order": 9
+  },
+  {
+    "id": "aliancas-texturizadas",
+    "img": "img/aliancas-texturizadas.jpg",
+    "cat": "aliancas",
+    "title": "Alianças texturizadas",
+    "kicker": "Para sempre",
+    "desc": "Alianças feitas à mão, com trabalho em cera perdida e fundição. Textura orgânica e exclusividade em cada par.",
+    "specs": [
+      [
+        "Metal",
+        "Ouro"
+      ],
+      [
+        "Técnica",
+        "Cera perdida + fundição"
+      ],
+      [
+        "Acabamento",
+        "Texturizado"
+      ]
+    ],
+    "tags": [
+      "Feito à mão",
+      "Cera perdida"
+    ],
+    "date": "dez 2024",
+    "post": "DDcHSUXuR8W",
+    "alt": "Par de alianças de ouro com textura martelada",
+    "featured": true,
+    "scene": 2,
+    "home": true,
+    "active": true,
+    "order": 10
+  }
+]

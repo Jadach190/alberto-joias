@@ -215,6 +215,7 @@
   .cta p{color:var(--muted);max-width:52ch;margin:1.2rem auto 2.4rem}
   .cta .row{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
   footer{border-top:1px solid var(--line);padding:2rem 0;color:var(--muted);font-size:.78rem;text-align:center}
+  .adm-link{color:inherit;opacity:.6;text-decoration:none}.adm-link:hover{opacity:1;color:var(--gold)}
 
   /* ---------- MODAL ---------- */
   .modal{position:fixed;inset:0;z-index:120;display:flex;align-items:center;justify-content:center;padding:3vw;visibility:hidden}
@@ -377,7 +378,7 @@
   </div>
 </section>
 
-<footer>© <span id="y"></span> Carlos Alberto Joias · Criação e restauração de joias · Galeria Xavier, 1º andar</footer>
+<footer>© <span id="y"></span> Carlos Alberto Joias · Criação e restauração de joias · Galeria Xavier, 1º andar · <a href="admin/" class="adm-link">Administração</a></footer>
 
 <a class="wa-float magnetic" href="https://wa.me/5573981612552?text=Ol%C3%A1%2C%20vim%20pelo%20portf%C3%B3lio!" target="_blank" rel="noopener" aria-label="Falar no WhatsApp"><svg><use href="#i-wa"/></svg></a>
 
@@ -405,55 +406,21 @@
 
 <script>
 /* =========================================================
-   PEÇAS: textos baseados nas legendas dos posts do @alberto.joias.
-   Para adicionar uma peça: coloque a foto em /img e copie um bloco.
-   "kicker" só aparece nas peças que estão em CENAS.
+   PEÇAS: vêm do painel (/admin). Sem o painel ativo, usa data/pecas.json.
    ========================================================= */
-const PIECES = [
-  { img:'anel-quadrado-zirconias.jpg', cat:'aneis', title:'Anel quadrado cravejado', kicker:'Brilho',
-    desc:'Anel em ouro 18k com topo quadrado cravejado de zircônias. Projeto feito a partir de impressão 3D.',
-    specs:{Metal:'Ouro 18k', Técnica:'Impressão 3D + fundição', Pedras:'Zircônias'}, tags:['Ouro 18k','3D'],
-    date:'nov 2026', post:'Df5YKgcD0oX' },
-  { img:'anel-nossa-senhora.jpg', cat:'aneis', title:'Anel Nossa Senhora', kicker:'Fé',
-    desc:'Um símbolo de fé e elegância. Anel em ouro 18k, feito em 3D: uma peça personalizada e exclusiva que une sofisticação e devoção em cada detalhe.',
-    specs:{Metal:'Ouro 18k', Técnica:'Modelagem 3D', Pedras:'Zircônias e pedras azuis'}, tags:['Ouro 18k','3D','Personalizada'],
-    date:'set 2025', post:'DObGGLeDrHR' },
-  { img:'anel-pedra-vermelha.jpg', cat:'formatura', title:'Anel de formatura navete',
-    desc:'Um símbolo de conquista e dedicação. Anel de formatura em ouro, com pedra navete vermelha e detalhes que refletem brilho e elegância.',
-    specs:{Metal:'Ouro', Pedra:'Navete vermelha', Detalhe:'Zircônias laterais'}, tags:['Formatura','Ouro'],
-    date:'set 2025', post:'DOGZpXFDo99' },
-  { img:'aliancas-nomes.jpg', cat:'aneis', title:'Anéis com nome', kicker:'Identidade',
-    desc:'Anel personalizado em 3D, feito em ouro para eternizar o seu nome ou o de quem você ama. Uma joia única, feita especialmente para você.',
-    specs:{Metal:'Ouro', Técnica:'Modelagem 3D', Personalização:'Nome em cursiva'}, tags:['3D','Personalizada'],
-    date:'ago 2025', post:'DN8opZ4jgP4' },
-  { img:'corrente.jpg', cat:'cordoes', title:'Cordão Palma',
-    desc:'Cordão Palma, oco: muito estilo e luxo, com o brilho e o volume do ouro e uma peça mais leve.',
-    specs:{Metal:'Ouro', Modelo:'Palma', Construção:'Oca'}, tags:['Ouro','Corrente oca'],
-    date:'ago 2025', post:'DNRG0XXvlSj' },
-  { img:'pingente-letra.jpg', cat:'cordoes', title:'Cordão elos português',
-    desc:'Cordão feminino com elos português em ouro 18k, acompanhado de pingente com a inicial.',
-    specs:{Metal:'Ouro 18k', Modelo:'Elos português', Pingente:'Inicial vazada'}, tags:['Ouro 18k','Feminino'],
-    date:'jul 2025', post:'DLug7HFuCP9' },
-  { img:'anel-rubi.jpg', cat:'formatura', title:'Anel de formatura oval', kicker:'Conquista',
-    desc:'Anel de formatura em ouro 18k com pedra oval vermelha, halo de zircônias e laterais trabalhadas.',
-    specs:{Metal:'Ouro 18k', Pedra:'Oval vermelha', Detalhe:'Halo de zircônias'}, tags:['Formatura','Ouro 18k'],
-    date:'jul 2025', post:'DLugNmrOUey' },
-  { img:'pulseira-elos.jpg', cat:'pulseiras', title:'Pulseira elos tijolo',
-    desc:'Pulseira masculina em ouro com elos tijolo: peça robusta, de linhas retas e acabamento polido.',
-    specs:{Metal:'Ouro', Modelo:'Elos tijolo', Estilo:'Masculina'}, tags:['Ouro','Masculina'],
-    date:'jun 2025', post:'DKemOKQO7yp' },
-  { img:'bracelete.jpg', cat:'pulseiras', title:'Bracelete escrava',
-    desc:'Bracelete escrava com cordão de segurança, em ouro 18k e feito à mão.',
-    specs:{Metal:'Ouro 18k', Modelo:'Escrava', Fecho:'Cordão de segurança'}, tags:['Ouro 18k','Feito à mão'],
-    date:'dez 2024', post:'DDcHg1NO65E' },
-  { img:'aliancas-texturizadas.jpg', cat:'aliancas', title:'Alianças texturizadas', kicker:'Para sempre',
-    desc:'Alianças feitas à mão, com trabalho em cera perdida e fundição. Textura orgânica e exclusividade em cada par.',
-    specs:{Metal:'Ouro', Técnica:'Cera perdida + fundição', Acabamento:'Texturizado'}, tags:['Feito à mão','Cera perdida'],
-    date:'dez 2024', post:'DDcHSUXuR8W' },
-];
-const SCENES = [1, 9, 0, 3, 6]; // índices das peças em destaque
-const CATS = { todos:'Todas', aneis:'Anéis', formatura:'Formatura', aliancas:'Alianças', cordoes:'Cordões', pulseiras:'Pulseiras' };
+const CATS = { todos:'Todas', aneis:'Anéis', formatura:'Formatura', aliancas:'Alianças', cordoes:'Cordões', pulseiras:'Pulseiras', brincos:'Brincos', pingentes:'Pingentes', outros:'Outras peças' };
 const WA = 'https://wa.me/5573981612552?text=';
+const esc = t => String(t == null ? '' : t).replace(/[&<>"]/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]));
+async function loadPieces() {
+  let list = null;
+  try { const r = await fetch('/api/pecas', { cache: 'no-store' }); if (r.ok) { const d = await r.json(); if (d.exists) list = d.pecas; } } catch (e) {}
+  if (!list) list = await (await fetch('data/pecas.json', { cache: 'no-cache' })).json();
+  return list.filter(p => p.active !== false && p.img).sort((x, y) => (x.order || 0) - (y.order || 0))
+    .map(p => ({ ...p, cat: CATS[p.cat] && p.cat !== 'todos' ? p.cat : 'outros', tags: p.tags || [], specs: Object.fromEntries(p.specs || []) }));
+}
+loadPieces().then(PIECES => {
+let SCENES = PIECES.map((p, i) => [p, i]).filter(([p]) => p.featured).sort((x, y) => (x[0].scene || 99) - (y[0].scene || 99) || x[1] - y[1]).map(([, i]) => i).slice(0, 6);
+if (!SCENES.length) SCENES = PIECES.slice(0, 5).map((_, i) => i);
 
 const $ = s => document.querySelector(s);
 const pad = n => String(n).padStart(2, '0');
@@ -499,7 +466,7 @@ function startPage() {
 if (REDUCED) { document.body.classList.add('gone'); }
 (() => {
   const cnt = $('#ld-count'); let v = 0; const t0 = performance.now(); const MIN = REDUCED ? 0 : 2300;
-  const imgs = PIECES.map(p => new Promise(r => { const im = new Image(); im.onload = im.onerror = r; im.src = 'img/' + p.img; }));
+  const imgs = PIECES.map(p => new Promise(r => { const im = new Image(); im.onload = im.onerror = r; im.src = p.img; }));
   let loaded = false; Promise.all(imgs).then(() => loaded = true);
   const tick = () => {
     const el = performance.now() - t0;
@@ -518,7 +485,7 @@ const reel = (() => {
   order.forEach((pi, k) => {
     const s = document.createElement('div'); s.className = 'slide';
     s.style.setProperty('--kx', (k % 2 ? -3 : 3) + '%'); s.style.setProperty('--ky', (k % 3 - 1) * 2 + '%');
-    s.innerHTML = `<img src="img/${PIECES[pi].img}" alt="">`;
+    s.innerHTML = `<img src="${esc(PIECES[pi].img)}" alt="">`;
     slides.appendChild(s);
     const t = document.createElement('button'); t.className = 'tick'; t.setAttribute('aria-label', 'Ir para ' + PIECES[pi].title);
     t.style.setProperty('--dur', DUR + 'ms'); t.onclick = () => go(k);
@@ -531,7 +498,7 @@ const reel = (() => {
     [...ticks.children].forEach((t, n) => { t.classList.toggle('done', n < i); t.classList.remove('on'); if (n === i) { t.offsetWidth; t.classList.add('on'); } });
     const p = PIECES[order[i]], txt = $('#now-txt');
     txt.classList.add('swap');
-    setTimeout(() => { $('#now-cat').textContent = CATS[p.cat]; $('#now-title').textContent = p.title; $('#now-img').src = 'img/' + p.img; txt.classList.remove('swap'); }, 300);
+    setTimeout(() => { $('#now-cat').textContent = CATS[p.cat]; $('#now-title').textContent = p.title; $('#now-img').src = p.img; txt.classList.remove('swap'); }, 300);
     $('#r-cur').textContent = pad(i + 1);
     remain = DUR; schedule();
   }
@@ -584,11 +551,11 @@ const scenes = (() => {
   scroller.style.height = (SCENES.length * 100 + 40) + 'svh';
   SCENES.forEach((pi, k) => {
     const p = PIECES[pi];
-    const f = document.createElement('div'); f.className = 'frame'; f.innerHTML = `<img src="img/${p.img}" alt="${p.title}">`;
+    const f = document.createElement('div'); f.className = 'frame'; f.innerHTML = `<img src="${esc(p.img)}" alt="${esc(p.alt || p.title)}">`;
     frames.insertBefore(f, num);
     const c = document.createElement('div'); c.className = 'copy-item';
-    c.innerHTML = `<span class="kicker">${p.kicker || CATS[p.cat]}</span><h3>${p.title}</h3><p>${p.desc}</p>
-      <div class="tags">${p.tags.map(t => `<span class="tag">${t}</span>`).join('')}</div>
+    c.innerHTML = `<span class="kicker">${esc(p.kicker || CATS[p.cat])}</span><h3>${esc(p.title)}</h3><p>${esc(p.desc)}</p>
+      <div class="tags">${p.tags.map(t => `<span class="tag">${esc(t)}</span>`).join('')}</div>
       <button class="btn btn-ghost magnetic" data-open="${pi}">Ver detalhes</button>`;
     copy.appendChild(c);
     const r = document.createElement('button'); r.setAttribute('aria-label', 'Cena ' + (k + 1) + ': ' + p.title);
@@ -646,10 +613,10 @@ PIECES.forEach((p, i) => {
   el.className = 'piece pre'; el.dataset.cat = p.cat; el.dataset.idx = i; el.tabIndex = 0;
   el.setAttribute('aria-label', 'Ver detalhes: ' + p.title);
   el.innerHTML = `
-    <div class="card"><img src="img/${p.img}" alt="${p.title}" loading="lazy"><div class="glare"></div><div class="shine"></div>
+    <div class="card"><img src="${esc(p.img)}" alt="${esc(p.alt || p.title)}" loading="lazy"><div class="glare"></div><div class="shine"></div>
       <span class="badge">${CATS[p.cat]}</span><span class="idx">${pad(i + 1)}</span></div>
-    <div class="meta"><h3>${p.title}</h3><span class="date">${p.date}</span></div>
-    <div class="tags">${p.tags.map(t => `<span class="tag">${t}</span>`).join('')}</div>`;
+    <div class="meta"><h3>${esc(p.title)}</h3><span class="date">${esc(p.date)}</span></div>
+    <div class="tags">${p.tags.map(t => `<span class="tag">${esc(t)}</span>`).join('')}</div>`;
   el.onclick = () => openPiece(i, el.querySelector('img'));
   el.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openPiece(i, el.querySelector('img')); } };
   grid.appendChild(el);
@@ -701,13 +668,13 @@ let cur = 0, lastFocus = null;
 const visibleIdx = () => [...grid.querySelectorAll('.piece:not(.hide)')].map(el => +el.dataset.idx);
 function fill(i) {
   const p = PIECES[i]; cur = i;
-  mImg.src = 'img/' + p.img; mImg.alt = p.title;
-  $('#m-cat').textContent = CATS[p.cat] + ' · ' + p.date;
+  mImg.src = p.img; mImg.alt = p.alt || p.title;
+  $('#m-cat').textContent = CATS[p.cat] + (p.date ? ' · ' + p.date : '');
   $('#m-title').textContent = p.title;
   $('#m-desc').textContent = p.desc;
-  $('#m-specs').innerHTML = Object.entries(p.specs).map(([k, v]) => `<li><span>${k}</span>${v}</li>`).join('');
+  $('#m-specs').innerHTML = Object.entries(p.specs).map(([k, v]) => `<li><span>${esc(k)}</span>${esc(v)}</li>`).join('');
   $('#m-wa').href = WA + encodeURIComponent(`Olá! Vi no portfólio a peça "${p.title}" e gostaria de um orçamento para algo parecido.`);
-  $('#m-ig').href = `https://www.instagram.com/alberto.joias/p/${p.post}/`;
+  $('#m-ig').href = p.post ? `https://www.instagram.com/alberto.joias/p/${encodeURIComponent(p.post)}/` : 'https://www.instagram.com/alberto.joias/';
 }
 function openPiece(i, fromImg) {
   lastFocus = document.activeElement;
@@ -770,6 +737,7 @@ if (FINE && !REDUCED) {
 /* filtro vindo da URL (ex.: portfolio.html#formatura) */
 const h = location.hash.slice(1);
 if (CATS[h] && h !== 'todos') { filter(h); setTimeout(() => $('#colecao').scrollIntoView(), 2600); }
+}).catch(e => { console.error(e); document.body.classList.remove('loading'); document.body.classList.add('ready', 'gone'); });
 </script>
 </body>
 </html>

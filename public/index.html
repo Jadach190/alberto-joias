@@ -125,6 +125,8 @@
   .g.tall{grid-row:span 2}
   .g.wide{grid-column:span 2}
   .g.full{grid-column:1/-1}
+  .adm-link{color:inherit;opacity:.6;text-decoration:none}.adm-link:hover{opacity:1;color:var(--gold)}
+  .gallery{grid-auto-flow:dense}
   @media (max-width:900px){.gallery{grid-template-columns:repeat(2,1fr);grid-auto-rows:210px}}
   @media (max-width:520px){.gallery{grid-auto-rows:170px;gap:10px}.g.wide{grid-column:span 2}}
   .g img{width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
@@ -314,19 +316,8 @@
         <a class="btn btn-ghost reveal" href="portfolio.html">Ver portfólio completo →</a>
       </div>
 
-      <!-- Para trocar as fotos: salve as imagens na pasta /img com estes nomes. Enquanto não existirem, aparece um quadro dourado no lugar. -->
-      <div class="gallery">
-        <figure class="g tall reveal"><img src="img/anel-quadrado-zirconias.jpg" alt="Anel em ouro com topo quadrado cravejado de zircônias" loading="lazy" onerror="this.remove()"><div class="ph"><div><svg><use href="#i-ring"/></svg><small>Anel cravejado</small></div></div><figcaption>Anel quadrado cravejado</figcaption></figure>
-        <figure class="g reveal"><img src="img/anel-nossa-senhora.jpg" alt="Anel em ouro com Nossa Senhora Aparecida e safiras" loading="lazy" onerror="this.remove()"><div class="ph"><div><svg><use href="#i-ring"/></svg><small>Nossa Senhora</small></div></div><figcaption>Anel Nossa Senhora Aparecida</figcaption></figure>
-        <figure class="g reveal"><img src="img/anel-pedra-vermelha.jpg" alt="Anel em ouro com pedra vermelha navete e zircônias" loading="lazy" onerror="this.remove()"><div class="ph"><div><svg><use href="#i-ring"/></svg><small>Pedra navete</small></div></div><figcaption>Anel de formatura navete</figcaption></figure>
-        <figure class="g tall reveal"><img src="img/corrente.jpg" alt="Corrente de ouro em expositor preto" loading="lazy" onerror="this.remove()"><div class="ph"><div><svg><use href="#i-ring"/></svg><small>Corrente</small></div></div><figcaption>Cordão Palma</figcaption></figure>
-        <figure class="g wide reveal"><img src="img/aliancas-nomes.jpg" alt="Anéis de ouro com nomes escritos em letra cursiva" loading="lazy" onerror="this.remove()"><div class="ph"><div><svg><use href="#i-ring"/></svg><small>Anéis com nome</small></div></div><figcaption>Anéis com nome em cursiva</figcaption></figure>
-        <figure class="g reveal"><img src="img/pingente-letra.jpg" alt="Corrente com pingente de letra A" loading="lazy" onerror="this.remove()"><div class="ph"><div><svg><use href="#i-ring"/></svg><small>Pingente inicial</small></div></div><figcaption>Cordão elos português</figcaption></figure>
-        <figure class="g reveal"><img src="img/anel-rubi.jpg" alt="Anel de ouro com pedra vermelha oval e halo de zircônias" loading="lazy" onerror="this.remove()"><div class="ph"><div><svg><use href="#i-ring"/></svg><small>Anel com halo</small></div></div><figcaption>Anel de formatura oval</figcaption></figure>
-        <figure class="g reveal"><img src="img/pulseira-elos.jpg" alt="Pulseira de ouro com elos retangulares" loading="lazy" onerror="this.remove()"><div class="ph"><div><svg><use href="#i-ring"/></svg><small>Pulseira</small></div></div><figcaption>Pulseira elos tijolo</figcaption></figure>
-        <figure class="g reveal"><img src="img/bracelete.jpg" alt="Bracelete fino de ouro" loading="lazy" onerror="this.remove()"><div class="ph"><div><svg><use href="#i-ring"/></svg><small>Bracelete</small></div></div><figcaption>Bracelete escrava</figcaption></figure>
-        <figure class="g full reveal"><img src="img/aliancas-texturizadas.jpg" alt="Par de alianças de ouro com textura martelada" loading="lazy" onerror="this.remove()"><div class="ph"><div><svg><use href="#i-ring"/></svg><small>Alianças</small></div></div><figcaption>Alianças texturizadas</figcaption></figure>
-      </div>
+      <!-- As fotos vêm do painel (/admin). Sem o painel ativo, usa data/pecas.json. -->
+      <div class="gallery" id="gallery"></div>
     </div>
   </section>
 
@@ -404,7 +395,7 @@
 <footer>
   <div class="wrap foot">
     <a href="#inicio" class="logo"><span class="name gold-text">Carlos Alberto</span><span class="sub">JOIAS</span></a>
-    <span>© <span id="y"></span> Carlos Alberto Joias · Criação e restauração de joias</span>
+    <span>© <span id="y"></span> Carlos Alberto Joias · Criação e restauração de joias · <a href="admin/" class="adm-link">Administração</a></span>
     <div class="socials">
       <a href="https://www.instagram.com/alberto.joias/" target="_blank" rel="noopener" aria-label="Instagram"><svg><use href="#i-ig"/></svg></a>
       <a href="https://wa.me/5573981612552" target="_blank" rel="noopener" aria-label="WhatsApp"><svg><use href="#i-wa"/></svg></a>
@@ -436,10 +427,23 @@
   });
 
   const lb = document.getElementById('lb'), lbImg = lb.querySelector('img');
-  document.querySelectorAll('.g').forEach(g => g.addEventListener('click', () => {
-    const img = g.querySelector('img'); if (!img) return;
+  document.getElementById('gallery').addEventListener('click', e => {
+    const g = e.target.closest('.g'), img = g && g.querySelector('img'); if (!img) return;
     lbImg.src = img.src; lbImg.alt = img.alt; lb.classList.add('open');
-  }));
+  });
+
+  // galeria: até 10 peças marcadas "Mostrar na página inicial" no painel
+  const esc = t => String(t == null ? '' : t).replace(/[&<>"]/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]));
+  const LAYOUT = ['tall', '', '', 'tall', 'wide', '', '', '', '', 'full'];
+  (async () => {
+    let list = null;
+    try { const r = await fetch('/api/pecas', { cache: 'no-store' }); if (r.ok) { const d = await r.json(); if (d.exists) list = d.pecas; } } catch (e) {}
+    if (!list) list = await (await fetch('data/pecas.json', { cache: 'no-cache' })).json();
+    const show = list.filter(p => p.active !== false && p.home !== false && p.img).sort((a, b) => (a.order || 0) - (b.order || 0)).slice(0, 10);
+    const gal = document.getElementById('gallery');
+    gal.innerHTML = show.map((p, i) => `<figure class="g ${show.length === 10 ? LAYOUT[i] : (LAYOUT[i % 9] || '')} reveal"><img src="${esc(p.img)}" alt="${esc(p.alt || p.title)}" loading="lazy" onerror="this.remove()"><div class="ph"><div><svg><use href="#i-ring"/></svg><small>${esc(p.title)}</small></div></div><figcaption>${esc(p.title)}</figcaption></figure>`).join('');
+    gal.querySelectorAll('.reveal').forEach((el, i) => { el.style.transitionDelay = (i % 4) * 80 + 'ms'; io.observe(el); });
+  })().catch(e => console.error(e));
   lb.addEventListener('click', e => { if (e.target !== lbImg) lb.classList.remove('open'); });
   addEventListener('keydown', e => { if (e.key === 'Escape') lb.classList.remove('open'); });
 </script>

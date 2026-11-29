@@ -1,1 +1,8 @@
 qr-*.png
+node_modules/
+.dados-locais/
+.env
+.env.*
+.netlify/
+*.log
+SENHA-DO-PAINEL.txt

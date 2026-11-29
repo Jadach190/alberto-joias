@@ -1,0 +1,9 @@
+[build]
+  publish = "public"
+  functions = "netlify/functions"
+
+[functions]
+  node_bundler = "esbuild"
+
+# Os cabeçalhos de segurança ficam em public/_headers
+# (assim valem também se só a pasta public for enviada ao Netlify).
