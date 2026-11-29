@@ -2,7 +2,7 @@
 
 ## O que tem nesta pasta
 - `public/` é o site que o cliente vê: `index.html` (página principal), `portfolio.html`, as fotos em `public/img/` e a lista de peças em `public/data/pecas.json`.
-- `public/admin/` é o painel. Endereço: **endereço-do-site/admin**. Por segurança, não há link para ele no site: guarde o endereço.
+- `public/admin/` é o painel. Ele abre dentro do catálogo: no portfólio, clique em **Administração** (no rodapé) ou entre em **endereço-do-site/portfolio.html#admin**. Também abre direto em **endereço-do-site/admin**. Os clientes só veem esse link pequeno no fim da página, e sem a senha e o código do celular não entram.
 - `netlify/functions/api.mjs` guarda as peças, as fotos, as cópias de segurança e o histórico de acessos (armazenamento do próprio Netlify, não precisa de outra conta).
 - `PUBLICAR-NO-NETLIFY.bat` publica o site com o painel funcionando (dois cliques).
 - `netlify.toml`, `package.json`, `package-lock.json` e `public/_headers` são configurações. Não mexa nem apague.
@@ -30,7 +30,7 @@ Dali em diante, para entrar: **senha + código do aplicativo no celular**.
 9. **Fotos verificadas:** só JPG, PNG ou WEBP de verdade (arquivo disfarçado é recusado). A foto é redesenhada antes de enviar, o que também apaga dados escondidos como a localização do GPS.
 10. **Nada de código malicioso:** nomes, descrições e endereços de fotos são limpos antes de salvar; fotos de outros sites são recusadas.
 11. **Campo-armadilha contra robôs** no login.
-12. **Painel blindado no navegador:** não roda nenhum script embutido nem de fora, não abre dentro de outro site, não fica guardado em cache e não aparece no Google.
+12. **Painel blindado no navegador:** não roda nenhum script embutido nem de fora, só abre dentro do próprio site (nunca dentro de site de outra pessoa), não fica guardado em cache e não aparece no Google.
 13. **Limite de salvamentos e de fotos** por período, para ninguém encher o armazenamento.
 
 Dicas: não entre no painel em computador público e clique em **Sair** ao terminar. De vez em quando, olhe o histórico de acessos.

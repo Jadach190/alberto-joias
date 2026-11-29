@@ -216,6 +216,12 @@
   .cta .row{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
   footer{border-top:1px solid var(--line);padding:2rem 0;color:var(--muted);font-size:.78rem;text-align:center}
   .adm-link{color:inherit;opacity:.6;text-decoration:none}.adm-link:hover{opacity:1;color:var(--gold)}
+  #vadmin{position:fixed;inset:0;z-index:9999;background:#0d0b08;display:flex;flex-direction:column}
+  #vadmin[hidden]{display:none}
+  #vadmin .vbar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line);font-size:.85rem;color:var(--muted)}
+  #vadmin .vbar a{color:var(--gold);text-decoration:none;font-weight:500}
+  #vadmin iframe{flex:1;width:100%;border:0;display:block;background:#0d0b08}
+  body.am{overflow:hidden}
 
   /* ---------- MODAL ---------- */
   .modal{position:fixed;inset:0;z-index:120;display:flex;align-items:center;justify-content:center;padding:3vw;visibility:hidden}
@@ -378,7 +384,9 @@
   </div>
 </section>
 
-<footer>© <span id="y"></span> Carlos Alberto Joias · Criação e restauração de joias · Galeria Xavier, 1º andar</footer>
+<footer>© <span id="y"></span> Carlos Alberto Joias · Criação e restauração de joias · Galeria Xavier, 1º andar · <a href="#admin" class="adm-link">Administração</a></footer>
+
+<section id="vadmin" hidden aria-label="Painel de administração"><div class="vbar"><a href="#colecao" id="vback">← Voltar ao catálogo</a><span>Painel de administração</span></div><iframe title="Painel de administração"></iframe></section>
 
 <a class="wa-float magnetic" href="https://wa.me/5573981612552?text=Ol%C3%A1%2C%20vim%20pelo%20portf%C3%B3lio!" target="_blank" rel="noopener" aria-label="Falar no WhatsApp"><svg><use href="#i-wa"/></svg></a>
 
@@ -738,6 +746,35 @@ if (FINE && !REDUCED) {
 const h = location.hash.slice(1);
 if (CATS[h] && h !== 'todos') { filter(h); setTimeout(() => $('#colecao').scrollIntoView(), 2600); }
 }).catch(e => { console.error(e); document.body.classList.remove('loading'); document.body.classList.add('ready', 'gone'); });
+</script>
+<script>
+/* ---------- painel de administração dentro do catálogo (#admin) ---------- */
+(() => {
+  const box = document.getElementById('vadmin'), fr = box.querySelector('iframe');
+  let open = false, back = '#colecao';
+  function close(force) {
+    let w = null; try { w = fr.contentWindow; } catch (e) {}
+    if (!force && w && w.caDirty && w.caDirty() && !confirm('Há alterações sem salvar no painel. Sair mesmo assim?')) { history.replaceState(null, '', '#admin'); return false; }
+    try { w && w.caEnd && w.caEnd(); } catch (e) {}
+    fr.src = 'about:blank'; // descarrega o painel: a sessão é encerrada e a senha será pedida de novo
+    box.hidden = true; document.body.classList.remove('am'); open = false;
+    return true;
+  }
+  function route() {
+    const am = location.hash === '#admin';
+    if (am && !open) {
+      open = true; box.hidden = false; document.body.classList.add('am');
+      fr.src = 'admin/'; setTimeout(() => { try { fr.focus(); } catch (e) {} }, 300);
+    } else if (!am && open) close();
+  }
+  document.querySelector('.adm-link').addEventListener('click', () => { back = location.hash && location.hash !== '#admin' ? location.hash : '#colecao'; });
+  document.getElementById('vback').addEventListener('click', e => {
+    e.preventDefault();
+    if (close()) { history.replaceState(null, '', back === '#colecao' ? location.pathname : back); document.getElementById('colecao').scrollIntoView(); }
+  });
+  addEventListener('hashchange', route);
+  route();
+})();
 </script>
 </body>
 </html>

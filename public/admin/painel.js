@@ -158,5 +158,9 @@ addEventListener("beforeunload",e=>{if(dirty){e.preventDefault();e.returnValue="
 addEventListener("pagehide",endSession);
 addEventListener("pageshow",e=>{if(e.persisted){token="";setDirty(false);logout()}});
 // o painel nunca roda dentro de outro site
-if(window.top!==window.self){document.body.innerHTML="";try{window.top.location=location.href}catch(e){}}
+let framedBySite=false;try{framedBySite=window.top!==window.self&&window.parent.location.origin===location.origin}catch(e){}
+if(window.top!==window.self&&!framedBySite){document.body.innerHTML="";try{window.top.location=location.href}catch(e){}}
+// quando aberto dentro do catálogo: o catálogo pergunta se há algo sem salvar e encerra a sessão ao fechar
+window.caDirty=()=>dirty;window.caEnd=()=>{endSession();setDirty(false);logout()};
+if(framedBySite)for(const a of document.querySelectorAll("header a.btn"))a.hidden=true;
 })();
