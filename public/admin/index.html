@@ -4,24 +4,40 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
 <title>Painel Carlos Alberto Joias</title>
 <style>
-:root{--bg:#0d0b08;--bg2:#16130e;--card:#1b1711;--ink:#f3ead8;--mut:#a59a85;--ln:#2e271c;--gold:#d6b46a;--gold2:#f0d79a;--rd:#e5675c;color-scheme:dark}
+:root{--bg:#0d0b08;--bg2:#16130e;--card:#1b1711;--ink:#f3ead8;--mut:#a59a85;--ln:#2e271c;--gold:#d6b46a;--gold2:#f0d79a;--rd:#e5675c;--ok:#7cc48a;color-scheme:dark}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,Segoe UI,Roboto,sans-serif}
 [hidden]{display:none!important}
 a{color:var(--gold)}
 button,input,select,textarea{font:inherit;color:inherit}
-.btn{min-height:42px;padding:0 18px;border-radius:999px;border:1px solid #4a3f2c;background:var(--bg2);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.btn{min-height:42px;padding:0 18px;border-radius:999px;border:1px solid #4a3f2c;background:var(--bg2);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px}
 .btn:hover{border-color:var(--gold)}
 .btn.p{background:linear-gradient(100deg,#b8913f,var(--gold) 50%,var(--gold2));color:#1a140a;border-color:transparent;font-weight:600}
 .btn.dg{color:var(--rd);border-color:#5a2b26}.btn[disabled]{opacity:.4;cursor:default}
 .btn.sm{min-height:34px;padding:0 12px;font-size:14px}.btn.ic{min-width:34px;padding:0}
 .logo{font-family:Georgia,'Times New Roman',serif;letter-spacing:.02em}.logo small{display:block;font:600 10px/1 system-ui,sans-serif;letter-spacing:.35em;color:var(--gold)}
-#login{max-width:380px;margin:12vh auto;padding:28px;background:var(--card);border:1px solid var(--ln);border-radius:16px}
-#login h1{margin:0 0 4px;font-size:26px}#login p{margin:0 0 18px;color:var(--mut)}
+.box{max-width:420px;margin:10vh auto;padding:28px;background:var(--card);border:1px solid var(--ln);border-radius:16px}
+.box h1{margin:0 0 4px;font-size:26px}.box p{margin:0 0 16px;color:var(--mut)}
+.box form{display:grid;gap:10px}
 input[type=password],input[type=text],input[type=search],select,textarea{width:100%;padding:10px 12px;border:1px solid var(--ln);border-radius:10px;background:var(--bg2)}
 input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px;border-color:transparent}
-.err{color:var(--rd);min-height:22px;margin:8px 0}
+.code{font:600 24px/1 ui-monospace,Consolas,monospace;letter-spacing:.3em;text-align:center}
+.err,.box .err{color:var(--rd);min-height:22px;margin:0}
+.lock{display:flex;align-items:center;gap:8px;color:var(--mut);font-size:13px;margin-top:14px}
+.lock svg{width:16px;height:16px;flex:none;color:var(--gold)}
+/* campo-armadilha: fora da tela para pessoas, visível para robôs */
+.hp{position:absolute!important;left:-10000px!important;width:1px;height:1px;overflow:hidden}
+.steps{display:grid;gap:14px;margin:0 0 16px;padding:0;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:28px 1fr;gap:10px;color:var(--mut)}
+.steps li::before{content:counter(s);width:28px;height:28px;border-radius:50%;background:var(--bg2);border:1px solid var(--gold);color:var(--gold);display:grid;place-items:center;font-weight:600;font-size:14px}
+.steps b{color:var(--ink)}
+#qr{background:#fff;border-radius:12px;padding:10px;width:220px;height:220px;margin:6px auto 4px}#qr svg{display:block;width:100%;height:100%}
+.key{font:600 14px/1.4 ui-monospace,Consolas,monospace;word-break:break-all;background:var(--bg2);border:1px dashed #4a3f2c;border-radius:8px;padding:8px 10px;color:var(--gold2);text-align:center}
+.rc{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 14px;padding:0;list-style:none}
+.rc li{font:600 17px/1 ui-monospace,Consolas,monospace;letter-spacing:.08em;background:var(--bg2);border:1px solid var(--ln);border-radius:8px;padding:10px;text-align:center;color:var(--gold2)}
+.warn{background:#2a2010;border:1px solid #5b4720;border-radius:10px;padding:10px 12px;color:var(--ink);font-size:14px;margin-bottom:14px}
 header{position:sticky;top:0;z-index:5;background:#0d0b08f0;backdrop-filter:blur(8px);border-bottom:1px solid var(--ln);padding:10px 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 header h1{font-size:20px;margin:0 auto 0 0;font-weight:500}
 main{max-width:980px;margin:0 auto;padding:16px}
@@ -41,38 +57,88 @@ dialog{border:1px solid var(--ln);border-radius:16px;padding:0;width:min(600px,c
 dialog::backdrop{background:#000b}
 .f{padding:20px;display:grid;gap:12px}.f h2{margin:0;font-weight:500}.f label{display:grid;gap:4px;font-size:14px;color:var(--mut)}
 .f .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.f small.hint{color:var(--mut);font-size:12px}
 .ph{display:flex;gap:14px;align-items:center}.ph img,.ph .th{width:110px;height:110px}
 .fa{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
 .boxes{display:grid;gap:8px;background:var(--bg2);border:1px solid var(--ln);border-radius:10px;padding:12px}
+.stabs{display:flex;gap:6px;border-bottom:1px solid var(--ln);margin:0 -20px;padding:0 20px}
+.stab{background:none;border:0;border-bottom:3px solid transparent;padding:10px 12px;color:var(--mut);cursor:pointer;font-weight:600;margin-bottom:-1px}
+.stab[aria-selected=true]{color:var(--ink);border-bottom-color:var(--gold)}
+.log{display:grid;gap:6px;max-height:50vh;overflow:auto}
+.log div{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;background:var(--bg2);border:1px solid var(--ln);border-radius:8px;padding:8px 10px;font-size:14px}
+.log time{color:var(--mut);font-size:12px;grid-row:span 2;white-space:nowrap}.log small{color:var(--mut)}
+.log .bad{border-color:#5a2b26}.log .bad b{color:var(--rd)}.log .good b{color:var(--ok)}
+.f .chk input,.row .chk input{width:20px;height:20px;flex:none;margin:0;accent-color:var(--gold)}
 #ts{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--gold);color:#1a140a;padding:12px 18px;border-radius:12px;z-index:99;opacity:0;pointer-events:none;transition:.25s;max-width:90%;font-weight:600}
 #ts.on{opacity:1}#ts.bad{background:var(--rd);color:#fff}
 .f input,.f select,.f textarea{font-size:16px}
 .f label.chk{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--ink)}
-.f .chk input,.row .chk input{width:20px;height:20px;flex:none;margin:0;accent-color:var(--gold)}
 .f>*,.f .two>*,.ph>*{min-width:0}
 .ph>div:last-child{flex:1;grid-template-columns:minmax(0,1fr)}#fi{width:100%;max-width:100%;font-size:14px}
 dialog{overflow-x:hidden}
 @media(pointer:coarse){input,select,textarea{font-size:16px!important}}
-@media(max-width:600px){.row{grid-template-columns:auto 56px 1fr}.act{grid-column:1/-1;justify-content:flex-start}.th{width:56px;height:56px}.f .two{grid-template-columns:1fr}}
+@media(max-width:600px){.row{grid-template-columns:auto 56px 1fr}.act{grid-column:1/-1;justify-content:flex-start}.th{width:56px;height:56px}.f .two{grid-template-columns:1fr}.box{margin:4vh 12px}}
 </style>
 </head>
 <body>
-<div id="login">
-  <h1 class="logo">Carlos Alberto<small>JOIAS · PAINEL</small></h1><p>Entre com a senha para gerenciar as peças do site.</p>
-  <form id="lf"><input id="pw" type="password" placeholder="Senha" autocomplete="current-password" required>
-  <div class="err" id="le"></div><button class="btn p" style="width:100%">Entrar</button></form>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-lock" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M6 11h12v10H6zM8 11V7a4 4 0 0 1 8 0v4"/></symbol></svg>
+
+<!-- 1. ENTRAR -->
+<div id="login" class="box">
+  <h1 class="logo">Carlos Alberto<small>JOIAS · PAINEL</small></h1>
+  <p id="lp">Entre com a senha para gerenciar as peças do site.</p>
+  <form id="lf" autocomplete="on">
+    <input id="pw" type="password" placeholder="Senha" autocomplete="current-password" required maxlength="200" aria-label="Senha">
+    <div class="hp" aria-hidden="true"><label>Site <input id="hpw" type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+    <div id="cw" hidden style="display:grid;gap:6px">
+      <input id="cd" type="text" class="code" inputmode="numeric" autocomplete="one-time-code" maxlength="12" placeholder="000000" aria-label="Código do aplicativo autenticador">
+      <small style="color:var(--mut)">Abra o aplicativo autenticador no celular e digite o código de 6 dígitos. Sem o celular? Use um código de recuperação.</small>
+    </div>
+    <p class="err" id="le" role="alert"></p>
+    <button class="btn p" id="lb" style="width:100%">Entrar</button>
+  </form>
+  <div class="lock"><svg><use href="#i-lock"/></svg>Acesso protegido: senha + código do celular, tentativas limitadas e sessão que expira sozinha.</div>
 </div>
 
+<!-- 2. ATIVAR A VERIFICAÇÃO EM DUAS ETAPAS (primeiro acesso) -->
+<div id="setup" class="box" hidden>
+  <h1 style="font-size:22px">Proteja o painel com o celular</h1>
+  <p>Falta um passo para o primeiro acesso. Além da senha, o painel vai pedir um código que só o seu celular gera.</p>
+  <ol class="steps">
+    <li><span>Instale um <b>aplicativo autenticador</b> no celular: Google Authenticator ou Microsoft Authenticator (grátis).</span></li>
+    <li><span>No aplicativo, toque em <b>+</b> e <b>escaneie este QR code</b>:</span></li>
+  </ol>
+  <div id="qr" aria-label="QR code para o aplicativo autenticador"></div>
+  <p style="text-align:center;font-size:13px;margin:4px 0 6px">Não consegue escanear? Digite esta chave no aplicativo:</p>
+  <div class="key" id="key">…</div>
+  <ol class="steps" start="3" style="margin-top:16px;counter-reset:s 2">
+    <li><span>Digite o <b>código de 6 dígitos</b> que apareceu no aplicativo:</span></li>
+  </ol>
+  <form id="sf"><input id="sc" type="text" class="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="000000" required aria-label="Código de 6 dígitos">
+    <p class="err" id="se" role="alert"></p><button class="btn p" style="width:100%">Ativar e entrar</button></form>
+</div>
+
+<!-- 3. CÓDIGOS DE RECUPERAÇÃO -->
+<div id="recov" class="box" hidden>
+  <h1 style="font-size:22px">Guarde seus códigos de recuperação</h1>
+  <p>Se perder ou trocar o celular, entre com a senha e <b>um</b> destes códigos no lugar do código do aplicativo. Cada código funciona uma vez só.</p>
+  <div class="warn">Eles aparecem <b>só agora</b>. Anote no papel ou tire um print e guarde longe do computador.</div>
+  <ul class="rc" id="rcl"></ul>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px"><button class="btn sm" id="rcopy" type="button">Copiar códigos</button></div>
+  <label class="chk" style="margin-bottom:14px"><input type="checkbox" id="rok" style="width:20px;height:20px;accent-color:var(--gold)"> Anotei os códigos em lugar seguro</label>
+  <button class="btn p" id="rgo" style="width:100%" disabled>Continuar para o painel</button>
+</div>
+
+<!-- 4. PAINEL -->
 <div id="app" hidden>
   <header><h1 class="logo">Carlos Alberto<small>JOIAS · PAINEL</small></h1>
-    <a class="btn sm" href="/" target="_blank">Ver o site</a>
-    <a class="btn sm" href="/portfolio.html" target="_blank">Ver o portfólio</a>
+    <a class="btn sm" href="/" target="_blank" rel="noopener noreferrer">Ver o site</a>
+    <a class="btn sm" href="/portfolio.html" target="_blank" rel="noopener noreferrer">Ver o portfólio</a>
+    <button class="btn sm" id="secb"><svg width="14" height="14"><use href="#i-lock"/></svg> Segurança</button>
     <button class="btn sm" id="out">Sair</button>
     <button class="btn p" id="save" disabled>Salvar alterações</button></header>
   <main>
     <div class="banner" id="first" hidden><b>Primeiro acesso.</b> As peças atuais foram carregadas. Clique em <b>Salvar alterações</b> para ativar o painel. Depois disso, tudo que você mudar aqui aparece no site na hora.</div>
-    <p class="help">A ordem da lista é a ordem no site. Use ↑ ↓ para mudar. A <b style="color:var(--gold)">★</b> coloca a peça nas cenas de destaque do portfólio (até 6). As 10 primeiras marcadas com "Página inicial" aparecem na galeria da página principal.</p>
+    <p class="help">A ordem da lista é a ordem no site. Use ↑ ↓ para mudar. A <b style="color:var(--gold)">★</b> coloca a peça nas cenas de destaque do portfólio (até 6). As 10 primeiras marcadas com "Página inicial" aparecem na galeria da página principal. Por segurança, o painel fecha sozinho após 15 minutos sem uso.</p>
     <div class="tools"><input type="search" id="q" placeholder="Buscar peça"><select id="fs" aria-label="Filtrar por categoria"></select><button class="btn p" id="new">+ Nova peça</button></div>
     <div id="list"></div>
   </main>
@@ -94,105 +160,28 @@ dialog{overflow-x:hidden}
     <label class="chk"><input type="checkbox" id="h"> Mostrar na galeria da página inicial</label>
     <label class="chk"><input type="checkbox" id="fe"> Destaque nas cenas do portfólio ★</label>
   </div>
-  <div class="ph"><div id="pv"></div><div style="display:grid;gap:8px"><input type="file" id="fi" accept="image/*"><button type="button" class="btn sm dg" id="rm">Remover foto</button><small id="pm" style="color:var(--mut)">Sem foto a peça não aparece no site.</small></div></div>
+  <div class="ph"><div id="pv"></div><div style="display:grid;gap:8px"><input type="file" id="fi" accept="image/jpeg,image/png,image/webp"><button type="button" class="btn sm dg" id="rm">Remover foto</button><small id="pm" style="color:var(--mut)">Sem foto a peça não aparece no site.</small></div></div>
   <div class="fa"><button type="button" class="btn" id="cn">Cancelar</button><button class="btn p" id="ok">Concluir</button></div>
 </form></dialog>
+
+<dialog id="sec"><div class="f">
+  <div style="display:flex;justify-content:space-between;align-items:center"><h2>Segurança</h2><button class="btn sm" id="secx" type="button">Fechar</button></div>
+  <div class="stabs" role="tablist"><button class="stab" data-s="log" aria-selected="true">Acessos</button><button class="stab" data-s="ver" aria-selected="false">Versões salvas</button><button class="stab" data-s="pwd" aria-selected="false">Trocar senha</button></div>
+  <div data-p="log"><p class="help" id="rcinfo" style="margin:4px 0 10px"></p><div class="log" id="logl">Carregando…</div></div>
+  <div data-p="ver" hidden><p class="help" style="margin:4px 0 10px">Cada vez que você salva, o painel guarda uma cópia da versão anterior (as últimas 30). Se algo der errado, restaure uma delas.</p><div class="log" id="verl"></div></div>
+  <form data-p="pwd" hidden id="pf" style="display:grid;gap:10px">
+    <p class="help" style="margin:4px 0 0">Use uma senha longa, só sua (ex.: uma frase com números). Ao trocar, o painel sai de todos os aparelhos.</p>
+    <label>Senha atual<input type="password" id="p0" autocomplete="current-password" required maxlength="200"></label>
+    <label>Senha nova (mínimo 12 caracteres)<input type="password" id="p1" autocomplete="new-password" required minlength="12" maxlength="200"></label>
+    <label>Repita a senha nova<input type="password" id="p2" autocomplete="new-password" required minlength="12" maxlength="200"></label>
+    <label>Código do aplicativo autenticador<input type="text" id="p3" class="code" inputmode="numeric" autocomplete="one-time-code" maxlength="12" required></label>
+    <p class="err" id="pe" role="alert"></p>
+    <button class="btn p">Trocar senha</button>
+  </form>
+</div></dialog>
 <div id="ts" role="status"></div>
 
-<script>
-const CATS={aneis:"Anéis",formatura:"Formatura",aliancas:"Alianças",cordoes:"Cordões",pulseiras:"Pulseiras",brincos:"Brincos",pingentes:"Pingentes",outros:"Outras peças"};
-const MAXFEAT=6;
-let token="",list=[],dirty=false,cur=null,busy=false;
-const $=id=>document.getElementById(id);
-const esc=t=>String(t==null?"":t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const src=i=>!i?"":i.startsWith("/")?i:"/"+i;
-function toast(t,bad){const e=$("ts");e.textContent=t;e.className="on"+(bad?" bad":"");clearTimeout(toast.h);toast.h=setTimeout(()=>e.className="",4000)}
-async function api(path,opt={}){
-  const h={...(opt.headers||{})};if(token)h.authorization="Bearer "+token;
-  const r=await fetch(path,{...opt,headers:h});let d={};try{d=await r.json()}catch(e){}
-  if(r.status===401&&path!=="/api/login"){logout();throw new Error(d.error||"Sessão expirada.")}
-  if(!r.ok){if(!d.error&&[404,405,501].includes(r.status))throw new Error("O painel ainda não está ativo neste endereço. Publique o site com o arquivo PUBLICAR-NO-NETLIFY.bat (veja o LEIA-ME).");throw new Error(d.error||"Erro "+r.status)}return d}
-function setDirty(v){dirty=v;$("save").disabled=!v}
-function logout(){token="";$("pw").value="";$("app").hidden=true;$("login").hidden=false}
-$("out").onclick=()=>{if(!dirty||confirm("Há alterações sem salvar. Sair mesmo assim?")){setDirty(false);if(token)fetch("/api/logout",{method:"POST",headers:{authorization:"Bearer "+token}}).catch(()=>{});logout()}};
-$("lf").onsubmit=async e=>{e.preventDefault();$("le").textContent="";
-  try{const d=await api("/api/login",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({password:$("pw").value})});
-    token=d.token;$("pw").value="";enter()}catch(x){$("le").textContent=x.message}};
-async function enter(){
-  $("login").hidden=true;$("app").hidden=false;
-  try{const r=await (await fetch("/api/pecas",{cache:"no-store"})).json();
-    if(r.exists)list=r.pecas;else{list=await (await fetch("/data/pecas.json",{cache:"no-store"})).json();setDirty(true);$("first").hidden=false}
-    list.sort((a,b)=>(a.order||0)-(b.order||0));
-  }catch(e){toast("Não consegui carregar as peças.",true)}
-  fillFilter();render()}
-const norm=s=>String(s||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
-function fillFilter(){const old=$("fs").value;
-  $("fs").innerHTML=`<option value="">Todas as categorias (${list.length})</option>`+Object.entries(CATS).map(([k,n])=>`<option value="${k}">${n} (${list.filter(p=>p.cat===k).length})</option>`).join("");
-  if(old)$("fs").value=old}
-function render(){
-  const t=norm($("q").value),c=$("fs").value,filtering=!!(t||c);
-  const rows=list.filter(p=>(!c||p.cat===c)&&(!t||norm(p.title+" "+(p.tags||[]).join(" ")).includes(t)));
-  $("list").innerHTML=rows.length?rows.map(p=>{const i=list.indexOf(p);return `<div class="row${p.active===false?" off":""}">
-    <div class="mv"><button class="btn sm ic" data-a="up" data-i="${i}" title="Subir"${filtering||i===0?" disabled":""}>↑</button><button class="btn sm ic" data-a="dn" data-i="${i}" title="Descer"${filtering||i===list.length-1?" disabled":""}>↓</button></div>
-    ${p.img?`<img class="th" src="${esc(src(p.img))}" alt="">`:`<div class="th none">sem foto</div>`}
-    <div class="inf"><b>${esc(p.title)}</b><small>${CATS[p.cat]||"Outras peças"}${p.date?" · "+esc(p.date):""}${p.active===false?" · oculta":""}</small>
-      <div class="flags">${p.home!==false?'<span class="flag">Página inicial</span>':""}${p.featured?'<span class="flag">Destaque</span>':""}</div></div>
-    <div class="act"><button class="star${p.featured?" on":""}" data-a="fe" data-i="${i}" title="Destaque nas cenas do portfólio">★</button>
-    <label class="chk"><input type="checkbox" data-a="on" data-i="${i}"${p.active===false?"":" checked"}> Ativa</label>
-    <button class="btn sm" data-a="ed" data-i="${i}">Editar</button><button class="btn sm" data-a="dup" data-i="${i}">Duplicar</button><button class="btn sm dg" data-a="del" data-i="${i}">Excluir</button></div></div>`}).join(""):'<p style="color:var(--mut)">Nenhuma peça encontrada.</p>'}
-$("q").oninput=render;$("fs").onchange=render;
-const featCount=()=>list.filter(p=>p.featured).length;
-function toggleFeat(p){if(!p.featured&&featCount()>=MAXFEAT){toast(`O portfólio mostra no máximo ${MAXFEAT} destaques. Tire a ★ de outra peça antes.`,true);return false}
-  p.featured=!p.featured;if(p.featured)p.scene=Math.max(0,...list.map(x=>x.scene||0))+1;return true}
-$("list").onclick=e=>{const b=e.target.closest("[data-a]");if(!b||b.disabled)return;const i=+b.dataset.i,p=list[i];if(!p)return;const a=b.dataset.a;
-  if(a==="ed")edit(p);
-  if(a==="dup")edit({...p,id:"",title:p.title+" (cópia)",featured:false},true);
-  if(a==="del"&&confirm(`Excluir "${p.title}"? Depois você precisa clicar em Salvar alterações.`)){list.splice(i,1);setDirty(true);fillFilter();render()}
-  if(a==="fe"&&toggleFeat(p)){setDirty(true);render()}
-  if(a==="up"&&i>0){[list[i-1],list[i]]=[list[i],list[i-1]];setDirty(true);render()}
-  if(a==="dn"&&i<list.length-1){[list[i+1],list[i]]=[list[i],list[i+1]];setDirty(true);render()}};
-$("list").onchange=e=>{const b=e.target.closest('[data-a="on"]');if(!b)return;const p=list[+b.dataset.i];if(p){p.active=b.checked;setDirty(true);render()}};
-$("new").onclick=()=>edit({id:"",img:"",cat:$("fs").value||"aneis",title:"",kicker:"",desc:"",specs:[],tags:[],date:"",post:"",alt:"",featured:false,scene:0,home:true,active:true},true);
-$("c").innerHTML=Object.entries(CATS).map(([k,n])=>`<option value="${k}">${n}</option>`).join("");
-function pv(){$("pv").innerHTML=cur.img?`<img class="th" src="${esc(src(cur.img))}" alt="">`:'<div class="th none">sem foto</div>'}
-function edit(p,isNew){cur={...p,_new:!!isNew};$("et").textContent=isNew?"Nova peça":"Editar peça";
-  $("n").value=cur.title||"";$("c").value=CATS[cur.cat]?cur.cat:"outros";$("dt").value=cur.date||"";$("d").value=cur.desc||"";
-  $("sp").value=(cur.specs||[]).map(([k,v])=>k+": "+v).join("\n");$("tg").value=(cur.tags||[]).join(", ");$("k").value=cur.kicker||"";
-  $("ig").value=cur.post?"https://www.instagram.com/p/"+cur.post+"/":"";$("al").value=cur.alt||"";
-  $("a").checked=cur.active!==false;$("h").checked=cur.home!==false;$("fe").checked=!!cur.featured;
-  $("pm").textContent="Sem foto a peça não aparece no site.";$("fi").value="";pv();$("ed").showModal()}
-$("cn").onclick=()=>$("ed").close();
-$("rm").onclick=()=>{cur.img="";pv()};
-$("fi").onchange=async e=>{const f=e.target.files[0];if(!f)return;$("pm").textContent="Enviando foto...";busy=true;
-  try{const blob=await shrink(f);const r=await api("/api/upload",{method:"POST",headers:{"content-type":"image/jpeg"},body:blob});cur.img=r.url;pv();$("pm").textContent="Foto enviada."}
-  catch(x){$("pm").textContent="";toast(x.message,true)}busy=false};
-// a foto é reduzida para 1400 px (boa nitidez no portfólio, arquivo leve)
-function shrink(file){return new Promise((res,rej)=>{const im=new Image(),u=URL.createObjectURL(file);
-  im.onload=()=>{const m=1400,k=Math.min(1,m/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);
-    const x=c.getContext("2d");x.fillStyle="#000";x.fillRect(0,0,c.width,c.height);x.imageSmoothingQuality="high";x.drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);
-    c.toBlob(b=>b?res(b):rej(new Error("Não consegui preparar a foto.")),"image/jpeg",.88)};
-  im.onerror=()=>rej(new Error("Esse arquivo não parece uma imagem."));im.src=u})}
-function postId(v){v=String(v||"").trim();const m=/instagram\.com\/(?:[^/]+\/)?(?:p|reel)\/([A-Za-z0-9_-]+)/.exec(v);if(m)return m[1];return /^[A-Za-z0-9_-]{5,40}$/.test(v)?v:""}
-$("ef").onsubmit=e=>{e.preventDefault();if(busy){toast("Aguarde a foto terminar de enviar.",true);return}
-  const ig=$("ig").value.trim(),post=postId(ig);
-  if(ig&&!post){toast("Esse link do Instagram não parece de um post. Cole o link do post ou deixe em branco.",true);return}
-  const p={id:cur.id,img:cur.img||"",cat:$("c").value,title:$("n").value.trim(),kicker:$("k").value.trim(),desc:$("d").value.trim(),
-    specs:$("sp").value.split("\n").map(l=>{const j=l.indexOf(":");return j>0?[l.slice(0,j).trim(),l.slice(j+1).trim()]:null}).filter(x=>x&&x[0]&&x[1]),
-    tags:$("tg").value.split(",").map(t=>t.trim()).filter(Boolean),date:$("dt").value.trim(),post,alt:$("al").value.trim(),
-    featured:!!cur.featured,scene:cur.scene||0,home:$("h").checked,active:$("a").checked};
-  if(!p.title){toast("Preencha o nome da peça.",true);return}
-  if($("fe").checked!==p.featured){if($("fe").checked&&featCount()-(cur._new?0:(cur.featured?1:0))>=MAXFEAT){toast(`O portfólio mostra no máximo ${MAXFEAT} destaques. Tire a ★ de outra peça antes.`,true);return}
-    p.featured=$("fe").checked;if(p.featured)p.scene=Math.max(0,...list.map(x=>x.scene||0))+1}
-  if(cur._new){p.id="n"+Date.now().toString(36);list.unshift(p)}else{Object.assign(list.find(x=>x.id===cur.id),p)}
-  setDirty(true);fillFilter();render();$("ed").close();if(!p.img)toast("Peça guardada, mas sem foto ela não aparece no site.")};
-$("save").onclick=async()=>{$("save").disabled=true;
-  try{const r=await api("/api/pecas",{method:"PUT",headers:{"content-type":"application/json"},body:JSON.stringify({pecas:list.map((p,i)=>({...p,order:i+1}))})});
-    setDirty(false);$("first").hidden=true;toast(`Salvo! ${r.count} peças no site.`)}catch(x){toast(x.message,true);$("save").disabled=false}};
-addEventListener("beforeunload",e=>{if(dirty){e.preventDefault();e.returnValue=""}});
-// Ao sair do painel (fechar, voltar ao site, trocar de página), a sessão é encerrada e a senha é pedida de novo.
-function endSession(){if(!token)return;const t=token;token="";try{fetch("/api/logout",{method:"POST",keepalive:true,headers:{authorization:"Bearer "+t}})}catch(e){}}
-addEventListener("pagehide",endSession);
-addEventListener("pageshow",e=>{if(e.persisted){token="";setDirty(false);logout()}});
-</script>
+<script src="qr.js"></script>
+<script src="painel.js"></script>
 </body>
 </html>

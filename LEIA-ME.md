@@ -2,18 +2,45 @@
 
 ## O que tem nesta pasta
 - `public/` é o site que o cliente vê: `index.html` (página principal), `portfolio.html`, as fotos em `public/img/` e a lista de peças em `public/data/pecas.json`.
-- `public/admin/` é o painel com senha. Endereço: **endereço-do-site/admin**. Também há um link discreto **Administração** no rodapé das duas páginas. Sem a senha ninguém entra.
-- `netlify/functions/api.mjs` guarda as peças e as fotos que você mudar no painel (armazenamento do próprio Netlify, não precisa de outra conta).
+- `public/admin/` é o painel. Endereço: **endereço-do-site/admin**. Por segurança, não há link para ele no site: guarde o endereço.
+- `netlify/functions/api.mjs` guarda as peças, as fotos, as cópias de segurança e o histórico de acessos (armazenamento do próprio Netlify, não precisa de outra conta).
 - `PUBLICAR-NO-NETLIFY.bat` publica o site com o painel funcionando (dois cliques).
 - `netlify.toml`, `package.json`, `package-lock.json` e `public/_headers` são configurações. Não mexa nem apague.
 
 Quando você muda algo no painel e clica em **Salvar alterações**, o site já mostra a mudança para todo mundo. **Não precisa publicar de novo.**
 
-## Senha do painel
-A senha está no arquivo `SENHA-DO-PAINEL.txt` (só neste computador; ele não vai para o GitHub nem para o site). Anote em lugar seguro.
-A senha não fica escrita no código: o código guarda só uma impressão digital criptografada dela.
+## Primeiro acesso
+1. Abra `endereço-do-site/admin` e entre com a senha do arquivo `SENHA-DO-PAINEL.txt` (esse arquivo fica só neste computador; não vai para o GitHub nem para o site).
+2. O painel pede para ativar a **verificação em duas etapas**: instale no celular o **Google Authenticator** ou o **Microsoft Authenticator**, toque em **+** e escaneie o QR code. Digite o código de 6 dígitos que aparecer.
+3. O painel mostra **8 códigos de recuperação**. Anote no papel e guarde longe do computador. Eles aparecem só uma vez.
+4. Clique em **Salvar alterações** para ativar o painel.
+5. Em **Segurança → Trocar senha**, troque a senha inicial por uma só sua (mínimo 12 caracteres). A senha nova não fica escrita em lugar nenhum do código.
 
-Para trocar sem mexer no código: no Netlify vá em **Site configuration → Environment variables**, crie `ADMIN_PASSWORD` com a senha nova e publique de novo. As sessões abertas com a senha antiga deixam de valer sozinhas.
+Dali em diante, para entrar: **senha + código do aplicativo no celular**.
+
+## Proteções do painel
+1. **Senha + código do celular** (verificação em duas etapas obrigatória). Quem descobrir a senha não entra sem o seu celular.
+2. **Códigos de recuperação** de uso único para quando o celular não estiver à mão.
+3. **Tentativas limitadas:** depois de 5 senhas ou códigos errados, o endereço fica bloqueado por 15 minutos, mesmo com a senha certa. Com mais de 100 erros em 15 minutos no total (ataque de vários computadores), o login pausa para todos.
+4. **Sessão curta e presa ao aparelho:** o painel fecha sozinho após 15 minutos sem uso, a sessão dura no máximo 8 horas e não funciona se for copiada para outro aparelho ou navegador.
+5. **Sair encerra tudo:** ao clicar em **Sair**, fechar a aba, recarregar ou trocar a senha, a sessão acaba em **todos** os aparelhos.
+6. **Histórico de acessos** (Segurança → Acessos): cada entrada, senha errada, bloqueio e salvamento, com data, aparelho e parte do IP. Tentativas suspeitas aparecem em vermelho.
+7. **Cópia automática** a cada salvamento (as últimas 30). Se alguém apagar ou bagunçar as peças, restaure em **Segurança → Versões salvas**.
+8. **Só o próprio site pode enviar alterações:** pedidos vindos de outros sites são recusados.
+9. **Fotos verificadas:** só JPG, PNG ou WEBP de verdade (arquivo disfarçado é recusado). A foto é redesenhada antes de enviar, o que também apaga dados escondidos como a localização do GPS.
+10. **Nada de código malicioso:** nomes, descrições e endereços de fotos são limpos antes de salvar; fotos de outros sites são recusadas.
+11. **Campo-armadilha contra robôs** no login.
+12. **Painel blindado no navegador:** não roda nenhum script embutido nem de fora, não abre dentro de outro site, não fica guardado em cache e não aparece no Google.
+13. **Limite de salvamentos e de fotos** por período, para ninguém encher o armazenamento.
+
+Dicas: não entre no painel em computador público e clique em **Sair** ao terminar. De vez em quando, olhe o histórico de acessos.
+
+## Perdi o celular
+- Entre com a senha e **um código de recuperação** no lugar do código do aplicativo. Cada código funciona uma vez; o painel avisa quantos restam.
+- Para configurar um celular novo (ou se acabarem os códigos): no Netlify, abra **Blobs** (ou **Site configuration → Blobs**), entre no armazenamento **security** e apague o item **totp**. No próximo acesso, o painel pede para escanear um QR code novo.
+
+## Esqueci a senha
+No Netlify, vá em **Site configuration → Environment variables**, crie `ADMIN_PASSWORD` com uma senha nova e publique de novo. Essa senha passa a valer no lugar de qualquer outra (a verificação pelo celular continua valendo).
 
 ## Como publicar
 1. Instale o **Node.js** (versão LTS) em https://nodejs.org, se ainda não tiver.
@@ -34,14 +61,8 @@ Outro jeito: conectar o repositório do GitHub no Netlify (**Add new site → Im
 - Depois de mexer, clique em **Salvar alterações**.
 - Peça sem foto não aparece no site.
 
-## Proteções (iguais às do painel RaraLuz)
-- Depois de 5 senhas erradas, o endereço fica bloqueado por 15 minutos. Com mais de 100 senhas erradas em 15 minutos no total, o login pausa para todos.
-- Ao sair do painel (botão **Sair**, fechar a aba, recarregar), a sessão acaba e a senha é pedida de novo. A sessão dura no máximo 8 horas.
-- Só o próprio site pode enviar alterações. O painel só aceita imagens JPG, PNG ou WEBP de verdade. Textos são limpos antes de salvar.
-- Cabeçalhos de segurança no site todo (`public/_headers`).
-
 ## O que continua fixo no código
 Os textos das seções da página principal, o WhatsApp (73) 98161-2552, o endereço e os serviços. Para mudar, peça ao Claude.
 
 ## Testar no computador (opcional)
-Com o Node instalado, rode `node servidor-local.mjs` dentro da pasta e abra http://localhost:8080 (painel em /admin). O que for salvo nesse teste fica só no computador.
+Com o Node instalado, rode `node servidor-local.mjs` dentro da pasta e abra http://localhost:8080/admin. O que for salvo nesse teste fica só no computador (pasta `.dados-locais`).
